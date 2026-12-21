@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "title": "CUK! | Simple.. Fresh",
+    "description": "Crunch you can hear before you taste it. Discover CUK! frozen products."
+  },
+  "announcement": "Crunch you can hear before you taste it — CUK! products ready in minutes",
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "recipes": "Our Recipes",
+    "about": "About CUK!",
+    "contact": "Contact Us",
+    "orderNow": "Order Now",
+    "menu": "Menu",
+    "changeLanguage": "Change language"
+  },
+  "footer": {
+    "tagline": "Simple ingredients, fresh taste. Crunch you can hear before you taste it.",
+    "quickLinks": "Quick Links",
+    "contact": "Contact Us",
+    "email": "Email: hello@cukfoods.com",
+    "follow": "Follow us on social media",
+    "rights": "© 2026 CUK! All rights reserved.",
+    "slogan": "Simplicity.. Fresh",
+    "links": [
+      { "label": "Home", "href": "/" },
+      { "label": "Products", "href": "/store" },
+      { "label": "Recipes", "href": "/recipes" },
+      { "label": "About CUK!", "href": "/about" },
+      { "label": "Contact Us", "href": "/contact" }
+    ]
+  },
+  "home": {
+    "hero": {
+      "badge": "An Egyptian brand · Simple.. Fresh",
+      "titleLine1": "Simple ingredients",
+      "titleLine2": "Fresh in taste",
+      "description": "Delicious and crunchy with natural ingredients, 100% fresh chicken breast. Rich, tasty flavor in every bite, ready in minutes.",
+      "primaryCta": "Order from the store",
+      "secondaryCta": "Explore products",
+      "trust": ["✓ Natural ingredients", "✓ 100% chicken", "✓ Ready in minutes"],
+      "imageAlt": "Crispy chicken pieces from CUK!",
+      "productName": "Chicken Pane",
+      "price": "245",
+      "priceUnit": "EGP"
+    },
+    "marquee": ["Pane", "Strips", "Spicy Pane", "Simple.. Fresh", "Spicy Strips"],
+    "banner": {
+      "eyebrow": "THE CRUNCH",
+      "titleLine1": "A crunch you hear",
+      "titleLine2": "before you taste it"
+    },
+    "featured": {
+      "eyebrow": "Our Products",
+      "title": "Pane & Strips",
+      "viewAll": "All Products",
+      "currency": "EGP",
+      "note": "* Prices and images here are sample data subject to update."
+    },
+    "benefits": {
+      "eyebrow": "Why CUK!",
+      "title": "Simplicity.. Fresh",
+      "description": "Excellence isn't just about taste, but choosing simple ingredients and quality you can trust.",
+      "items": [
+        {
+          "icon": "✦",
+          "title": "Natural ingredients",
+          "description": "Our products are made with carefully selected ingredients and rich flavor."
+        },
+        {
+          "icon": "◉",
+          "title": "Crispy outside, tender inside",
+          "description": "Perfect crunch on the outside and tenderness in every bite."
+        },
+        {
+          "icon": "◷",
+          "title": "Ready in minutes",
+          "description": "A delicious, quick meal that fits your busy day."
+        }
+      ]
+    },
+    "story": {
+      "eyebrow": "With CUK!",
+      "titleLine1": "You don't have to eat it",
+      "titleLine2": "the same way every time",
+      "description": "Prepare it your favorite way, and try new recipes that make every meal different. Make every bite count.",
+      "cta": "View Recipes",
+      "imageAlt": "Crispy chicken meal made for sharing"
+    },
+    "whereToBuy": {
+      "eyebrow": "Where to find us",
+      "title": "Available in supermarkets and hypermarkets",
+      "description": "CUK! products reach you easily. Look for us at the nearest store.",
+      "cta": "View Products",
+      "retailers": [
+        { "name": "Supermarket", "label": "Find the nearest branch" },
+        { "name": "Hypermarket", "label": "See where we're available" }
+      ]
+    },
+    "newsletter": {
+      "title": "Be the first to know",
+      "description": "Subscribe to our newsletter for CUK! news, recipes, and offers.",
+      "placeholder": "Email address",
+      "submit": "Subscribe"
+    }
+  },
+  "products": {
+    "chicken-pane": { "name": "Chicken Pane", "weight": "1 kg" },
+    "chicken-strips": { "name": "Chicken Strips", "weight": "1 kg" },
+    "spicy-pane": { "name": "Spicy Pane", "weight": "1 kg" },
+    "spicy-strips": { "name": "Spicy Strips", "weight": "1 kg" }
+  },
+  "pages": {
+    "store": {
+      "title": "Products",
+      "description": "Browse all CUK! frozen products."
+    },
+    "recipes": {
+      "title": "Our Recipes",
+      "description": "Easy, quick recipe ideas."
+    },
+    "about": {
+      "title": "About CUK!",
+      "description": "The CUK! story and how we work."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "description": "We'd love to hear from you."
+    }
+  }
+}
