@@ -39,7 +39,7 @@ export default function LanguageSwitcher({
       disabled={isPending}
       aria-label={label}
       title={label}
-      className="flex items-center gap-1.5 rounded-full border border-[#00175F]/15 px-3 py-2 text-xs font-bold text-[#00175F] transition hover:border-[#F47800] hover:text-[#F47800] disabled:opacity-60"
+      className="flex h-10 items-center gap-1.5 rounded-full border border-cuk-navy/15 px-2.5 text-xs font-bold text-cuk-navy transition hover:border-cuk-orange hover:text-cuk-orange disabled:opacity-60 md:h-11 md:px-3"
     >
       <svg
         aria-hidden="true"
@@ -47,14 +47,14 @@ export default function LanguageSwitcher({
         fill="none"
         stroke="currentColor"
         strokeWidth="1.8"
-        className="h-3.5 w-3.5"
+        className="h-4 w-4"
       >
         <circle cx="12" cy="12" r="9" />
         <path d="M3 12h18" />
         <path d="M12 3a14 14 0 0 1 0 18" />
         <path d="M12 3a14 14 0 0 0 0 18" />
       </svg>
-      <span>{targetLabel}</span>
+      <span className="hidden sm:inline">{targetLabel}</span>
     </button>
   );
 }

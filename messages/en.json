@@ -3,32 +3,134 @@
     "title": "CUK! | Simple.. Fresh",
     "description": "Crunch you can hear before you taste it. Discover CUK! frozen products."
   },
-  "announcement": "Crunch you can hear before you taste it — CUK! products ready in minutes",
+  "announcement": "CUK! products are available in Egypt's leading supermarkets and hypermarkets • SIMPLY.. FRESH",
   "nav": {
     "home": "Home",
-    "products": "Products",
-    "recipes": "Our Recipes",
-    "about": "About CUK!",
-    "contact": "Contact Us",
-    "orderNow": "Order Now",
+    "store": "Store",
+    "about": "Our Story",
+    "recipes": "Recipes",
+    "whereToBuy": "Where to find us",
+    "orderNow": "Order now",
+    "cart": "Cart",
     "menu": "Menu",
+    "closeMenu": "Close menu",
     "changeLanguage": "Change language"
   },
+  "common": {
+    "breadcrumbLabel": "Breadcrumb"
+  },
+  "cart": {
+    "title": "Your order",
+    "counts": {
+      "zero": "No items in your cart",
+      "one": "1 item in your cart",
+      "two": "2 items in your cart",
+      "few": "{count} items in your cart",
+      "many": "{count} items in your cart",
+      "other": "{count} items in your cart"
+    },
+    "empty": "Your cart is empty.",
+    "emptyCta": "Browse products",
+    "subtotal": "Total",
+    "currency": "EGP",
+    "checkout": "Complete order",
+    "remove": "Remove product",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity",
+    "close": "Close cart"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "description": "Enter your delivery details to place your order.",
+    "customerSectionTitle": "Customer details",
+    "addressSectionTitle": "Delivery address",
+    "summaryTitle": "Your order",
+    "fields": {
+      "name": {
+        "label": "Full name",
+        "placeholder": "e.g. Ahmed Mohamed"
+      },
+      "phone": {
+        "label": "Mobile number",
+        "placeholder": "e.g. 01012345678"
+      },
+      "email": {
+        "label": "Email (optional)",
+        "placeholder": "you@example.com"
+      },
+      "governorate": {
+        "label": "Governorate",
+        "placeholder": "e.g. Cairo"
+      },
+      "city": {
+        "label": "City",
+        "placeholder": "e.g. Nasr City"
+      },
+      "addressLine1": {
+        "label": "Address line 1",
+        "placeholder": "Building number and street name"
+      }
+    },
+    "errors": {
+      "nameRequired": "Please enter your full name.",
+      "nameInvalid": "Name must be between 2 and 160 characters.",
+      "phoneRequired": "Please enter your mobile number.",
+      "phoneInvalid": "Enter a valid Egyptian mobile number, e.g. 01012345678.",
+      "emailInvalid": "Enter a valid email address or leave this field blank.",
+      "governorateRequired": "Please enter your governorate.",
+      "governorateTooLong": "Governorate must be 100 characters or fewer.",
+      "cityRequired": "Please enter your city.",
+      "cityTooLong": "City must be 100 characters or fewer.",
+      "addressLine1Required": "Please enter your address.",
+      "addressLine1TooLong": "Address must be 255 characters or fewer.",
+      "cartEmpty": "Your cart is empty. Add products before checking out.",
+      "duplicateCartItems": "Your cart contains duplicate products. Please review your cart.",
+      "unknownProduct": "One of the products in your cart is no longer available.",
+      "invalidCartItem": "Your cart contains an invalid item quantity. Please review your cart.",
+      "validationFailed": "Please check the highlighted fields and try again.",
+      "requestFailed": "We could not create your order. Please check your connection and try again."
+    },
+    "empty": {
+      "title": "Your cart is empty",
+      "description": "Add products to your cart before checking out.",
+      "cta": "Browse products"
+    },
+    "summary": {
+      "quantity": "Qty {quantity}",
+      "total": "Total"
+    },
+    "submit": "Place order",
+    "submitting": "Placing order…",
+    "success": {
+      "title": "Order received",
+      "description": "Your order has been created and is awaiting payment.",
+      "orderNumberLabel": "Order number",
+      "totalLabel": "Total",
+      "continueShopping": "Continue shopping"
+    }
+  },
   "footer": {
-    "tagline": "Simple ingredients, fresh taste. Crunch you can hear before you taste it.",
-    "quickLinks": "Quick Links",
-    "contact": "Contact Us",
-    "email": "Email: hello@cukfoods.com",
-    "follow": "Follow us on social media",
-    "rights": "© 2026 CUK! All rights reserved.",
-    "slogan": "Simplicity.. Fresh",
-    "links": [
-      { "label": "Home", "href": "/" },
-      { "label": "Products", "href": "/store" },
+    "tagline": "An Egyptian brand for frozen chicken and meat products: pane and strips made with 100% natural ingredients.",
+    "shopTitle": "Store",
+    "companyTitle": "Company",
+    "contactTitle": "Contact",
+    "phone": "0100 000 0000",
+    "emailLabel": "hello@cuk.eg",
+    "country": "Egypt",
+    "shopLinks": [
+      { "label": "Pane", "href": "/store" },
+      { "label": "Strips", "href": "/store" },
+      { "label": "Spicy pane", "href": "/store" },
+      { "label": "Spicy strips", "href": "/store" }
+    ],
+    "companyLinks": [
+      { "label": "Our story", "href": "/about" },
       { "label": "Recipes", "href": "/recipes" },
-      { "label": "About CUK!", "href": "/about" },
-      { "label": "Contact Us", "href": "/contact" }
-    ]
+      { "label": "Where to find us", "href": "/#where-to-buy" },
+      { "label": "FAQs", "href": "/contact" }
+    ],
+    "payments": ["INSTAPAY", "CASH", "MASTERCARD", "VISA"],
+    "rights": "© 2026 CUK! All rights reserved."
   },
   "home": {
     "hero": {
@@ -39,16 +141,40 @@
       "primaryCta": "Order from the store",
       "secondaryCta": "Explore products",
       "trust": ["✓ Natural ingredients", "✓ 100% chicken", "✓ Ready in minutes"],
-      "imageAlt": "Crispy chicken pieces from CUK!",
-      "productName": "Chicken Pane",
-      "price": "245",
-      "priceUnit": "EGP"
+      "imageAlt": "Crispy chicken from CUK!",
+      "priceUnit": "EGP",
+      "nextProduct": "Show next product",
+      "showFood": "Show {name}",
+      "foods": {
+        "pane": "Chicken Pane",
+        "hot-pane": "Spicy Pane",
+        "strips": "Chicken Strips",
+        "hot-strips": "Spicy Strips",
+        "wings": "Chicken Wings",
+        "hot-wings": "Spicy Wings",
+        "shish": "Chicken Shish"
+      }
     },
-    "marquee": ["Pane", "Strips", "Spicy Pane", "Simple.. Fresh", "Spicy Strips"],
+    "marquee": ["Pane", "Strips", "Spicy Pane", "Simple.. Fresh", "Spicy Strips", "Wings", "Spicy Wings", "shish"],
     "banner": {
-      "eyebrow": "THE CRUNCH",
-      "titleLine1": "A crunch you hear",
-      "titleLine2": "before you taste it"
+      "label": "CUK! product covers",
+      "previous": "Previous cover",
+      "next": "Next cover",
+      "goTo": "Show cover {index}",
+      "slides": [
+        {
+          "alt": "CUK! Chicken Strips — crispy strips served with dip and fries"
+        },
+        {
+          "alt": "CUK! Chicken Pane — crispy pane served with salad and dip"
+        },
+        {
+          "alt": "CUK! Shish Tawooq — grilled chicken skewers with vegetables"
+        },
+        {
+          "alt": "CUK! Chicken Wings — crispy wings served with dip and fries"
+        }
+      ]
     },
     "featured": {
       "eyebrow": "Our Products",
@@ -101,27 +227,379 @@
       "title": "Be the first to know",
       "description": "Subscribe to our newsletter for CUK! news, recipes, and offers.",
       "placeholder": "Email address",
-      "submit": "Subscribe"
+      "submit": "Subscribe",
+      "success": "You're in! We'll email you as soon as something new drops.",
+      "error": "Enter a valid email address to continue."
     }
   },
   "products": {
-    "chicken-pane": { "name": "Chicken Pane", "weight": "1 kg" },
-    "chicken-strips": { "name": "Chicken Strips", "weight": "1 kg" },
-    "spicy-pane": { "name": "Spicy Pane", "weight": "1 kg" },
-    "spicy-strips": { "name": "Spicy Strips", "weight": "1 kg" }
+    "chicken-pane": { "name": "Chicken Pane", "meta": "Frozen · 500 g" },
+    "chicken-strips": { "name": "Chicken Strips", "meta": "Frozen · 400 g" },
+    "spicy-pane": { "name": "Spicy Pane", "meta": "Frozen · 500 g" },
+    "spicy-strips": { "name": "Spicy Strips", "meta": "Frozen · 400 g" },
+    "chicken-wings": { "name": "Chicken Wings", "meta": "Frozen · 1 kg" },
+    "spicy-wings": { "name": "Spicy Chicken Wings", "meta": "Frozen · 1 kg" },
+    "chicken-shish": { "name": "Chicken Shish Tawook", "meta": "Frozen · 1 kg" }
   },
   "pages": {
     "store": {
-      "title": "Products",
-      "description": "Browse all CUK! frozen products."
+      "title": "Store",
+      "description": "Pane and strips made with 100% natural ingredients. Every product is frozen and ready for the oven or air fryer.",
+      "filtersLabel": "Filter products",
+      "filters": {
+        "all": "All",
+        "pane": "Pane",
+        "strips": "Strips",
+        "wings": "Wings",
+        "shish": "Shish",
+        "spicy": "Spicy"
+      },
+      "sortLabel": "Sort:",
+      "sort": {
+        "default": "Default",
+        "priceAsc": "Price: low to high",
+        "priceDesc": "Price: high to low"
+      },
+      "counts": {
+        "zero": "No products",
+        "one": "1 product",
+        "two": "2 products",
+        "few": "{count} products",
+        "many": "{count} products",
+        "other": "{count} products"
+      },
+      "note": "Prices, weights and product names shown are for illustration.",
+      "empty": "No products in this category.",
+      "addToCart": "Add {name} to cart",
+      "benefits": [
+        {
+          "icon": "check",
+          "title": "100% natural ingredients",
+          "description": "Chicken and meat products made with natural ingredients, nothing complicated."
+        },
+        {
+          "icon": "shield",
+          "title": "Quality and food safety",
+          "description": "We follow quality and food safety standards in every product."
+        },
+        {
+          "icon": "clock",
+          "title": "Ready in minutes",
+          "description": "Straight from the freezer to the oven or air fryer."
+        }
+      ]
+    },
+    "productDetail": {
+      "eyebrow": "CUK! store",
+      "price": "Price",
+      "addToCart": "Add to cart",
+      "inCart": "{count} in your cart",
+      "backToStore": "Back to store",
+      "detailsTitle": "Product details",
+      "details": {
+        "category": "Category",
+        "storage": "Storage",
+        "storageValue": "Frozen",
+        "cooking": "Cooking",
+        "cookingValue": "Oven or air fryer",
+        "flavour": "Flavour",
+        "spicy": "Spicy",
+        "classic": "Classic"
+      },
+      "badges": {
+        "frozen": "Frozen",
+        "spicy": "Spicy",
+        "classic": "Classic"
+      },
+      "recipes": {
+        "eyebrow": "CUK! kitchen",
+        "title": "Recipes to try",
+        "description": "Turn this pack into a meal with these step-by-step CUK! recipes.",
+        "allRecipes": "All recipes",
+        "emptyTitle": "More recipes on the way",
+        "emptyDescription": "We're still perfecting recipes for this product. In the meantime, explore the full CUK! recipe collection for more ideas.",
+        "emptyCta": "Browse recipes"
+      },
+      "descriptions": {
+        "chicken-pane": "Golden, crispy breaded chicken pane with a tender chicken centre. A family favourite for sandwiches, wraps, or a plate with rice and salad — ready for the oven or air fryer.",
+        "spicy-pane": "The same crispy CUK! pane with a bold spicy kick. Cook it in the oven or air fryer, then serve with cooling ranch, garlic yoghurt, or a squeeze of lemon.",
+        "chicken-strips": "Crispy breaded chicken strips made for dipping. Serve them with ketchup, honey mustard, or pile them into a sandwich with crunchy coleslaw.",
+        "spicy-strips": "Crispy chicken strips with a fiery seasoned coating. Great with a cool dipping sauce, in a wrap, or over a crisp salad.",
+        "chicken-wings": "Plump, juicy chicken wings in a golden crispy coating. Cook straight from the freezer and serve with your favourite dip, fries, or a fresh salad.",
+        "spicy-wings": "Juicy chicken wings with a crispy coating and a bold spicy finish. Perfect for sharing, game nights, or a big tray with cooling sauces.",
+        "chicken-shish": "Tender marinated chicken shish tawook skewers, seasoned and frozen to keep their flavour. Ready for the oven or air fryer and delicious with garlic sauce, warm bread, or rice."
+      }
     },
     "recipes": {
       "title": "Our Recipes",
-      "description": "Easy, quick recipe ideas."
+      "eyebrow": "The CUK! recipe book",
+      "description": "Four complete pane and strips recipes, made with ingredients from your kitchen, with step-by-step instructions.",
+      "filtersLabel": "Filter recipes",
+      "filters": {
+        "all": "All",
+        "pane": "Pane",
+        "strips": "Strips",
+        "air-fryer": "Air fryer",
+        "oven": "Oven",
+        "sandwich": "Sandwich"
+      },
+      "counts": {
+        "zero": "No recipes",
+        "one": "1 recipe",
+        "two": "2 recipes",
+        "few": "{count} recipes",
+        "many": "{count} recipes",
+        "other": "{count} complete recipes"
+      },
+      "note": "CUK! products are frozen and ready to cook. Cooking times vary by product, so follow the pack instructions.",
+      "ingredientsTitle": "Ingredients",
+      "tipLabel": "Tip",
+      "items": {
+        "air-fryer-pane": {
+          "product": "Pane",
+          "method": "Air fryer",
+          "servings": "2–3 people",
+          "title": "Air fryer pane",
+          "description": "The easiest place to start: follow the pack instructions for a crispy outside and a tender centre.",
+          "ingredients": [
+            "4 CUK! pane pieces",
+            "A pinch of black pepper",
+            "½ lemon",
+            "For the sauce: 3 tbsp mayonnaise",
+            "1 tbsp yoghurt",
+            "1 garlic clove, minced",
+            "Juice of ½ lemon",
+            "A little chopped parsley"
+          ],
+          "steps": [
+            "Preheat the air fryer as directed on the pack.",
+            "Arrange the pieces in a single layer in the basket, leaving space between them.",
+            "Cook for the time on the pack, turning halfway through.",
+            "Mix the sauce ingredients in a bowl and stir in the pepper and parsley.",
+            "Serve hot with the sauce and lemon juice."
+          ],
+          "tipBadge": "Frozen",
+          "tip": "For a larger batch, cook in two batches rather than one crowded layer, and leave space between the pieces."
+        },
+        "honey-mustard-strips": {
+          "product": "Strips",
+          "method": "Oven",
+          "servings": "3–4 people",
+          "title": "Honey mustard strips",
+          "description": "An oven rack gives them a dry, crisp coating, and the sauce goes on while they're hot so it sinks into every piece.",
+          "ingredients": [
+            "500 g CUK! strips",
+            "2 tbsp honey",
+            "2 tbsp mustard",
+            "1 tbsp olive oil",
+            "1 tbsp white vinegar",
+            "A pinch of salt and pepper",
+            "Chilli flakes (optional)"
+          ],
+          "steps": [
+            "Preheat the oven as directed on the pack and set a rack over a lined baking tray.",
+            "Arrange the strips on the rack in a single layer.",
+            "Cook for the time on the pack, turning halfway through.",
+            "Whisk the honey, mustard, oil, vinegar and salt in a bowl.",
+            "Brush the sauce over the strips while hot and serve straight away."
+          ],
+          "tipBadge": "Frozen",
+          "tip": "The rack lets hot air circulate around each piece, so the base stays crisp instead of steaming."
+        },
+        "cool-slaw-sandwich": {
+          "product": "Strips",
+          "method": "Sandwich",
+          "servings": "2 people",
+          "title": "Strips & coleslaw sandwich",
+          "description": "A sandwich that tastes as good at home as it does out: hot crispy strips, cold coleslaw and soft bread.",
+          "ingredients": [
+            "4 CUK! strips",
+            "2 soft buns or 4 small baladi loaves",
+            "¼ cabbage, finely shredded",
+            "1 carrot, grated",
+            "3 tbsp mayonnaise",
+            "1 tbsp white vinegar",
+            "½ tsp sugar",
+            "Salt, pepper and pickles"
+          ],
+          "steps": [
+            "Cook the strips following the pack instructions.",
+            "Heat a little oil in a pan and toast the buns on both sides, or warm them in the air fryer as directed on the pack.",
+            "Mix the cabbage and carrot with the mayonnaise, vinegar, sugar and salt, then chill.",
+            "Toast the bread over the heat or in a dry pan.",
+            "Pile the coleslaw under the strips, add pickles on top and close the sandwich."
+          ],
+          "tipBadge": "Fridge",
+          "tip": "Keep the coleslaw underneath and the strips on top so the bread doesn't soak up the sauce."
+        },
+        "buffalo-pane": {
+          "product": "Pane",
+          "method": "Spicy",
+          "servings": "2 people",
+          "title": "Pane with spicy buffalo sauce",
+          "description": "Hot and sweet at once: crispy pane tossed in a warm sauce just before serving.",
+          "ingredients": [
+            "3 CUK! pane pieces",
+            "4 tbsp hot chilli sauce",
+            "2 tbsp butter",
+            "2 tsp honey",
+            "1 garlic clove, minced",
+            "½ tsp white vinegar",
+            "Ranch or garlic yoghurt, to serve",
+            "A celery stick or sliced cucumber"
+          ],
+          "steps": [
+            "Cook the pane in the air fryer or on an oven rack, following the pack instructions for temperature and time.",
+            "Melt the butter with the garlic in a small pan over low heat.",
+            "Add the hot sauce, honey and vinegar and stir quickly.",
+            "Take the pan off the heat and toss the pane in the sauce right away.",
+            "Serve immediately with ranch and celery."
+          ],
+          "tipBadge": "Frozen",
+          "tip": "Toss in the sauce at the very last moment. Leave it sitting and the crunch will go."
+        }
+      },
+      "tips": {
+        "eyebrow": "Before you start",
+        "title": "3 things that keep the crunch just right",
+        "items": [
+          { "title": "Frozen", "description": "Follow the pack instructions." },
+          {
+            "title": "Leave space between pieces",
+            "description": "Pieces packed together steam each other, and the air can't circulate around them."
+          },
+          {
+            "title": "Sauce last",
+            "description": "Toss or brush with sauce right before serving."
+          }
+        ]
+      },
+      "ideas": {
+        "eyebrow": "More ideas",
+        "title": "Want to switch it up?",
+        "description": "Small changes to the same product make a different meal, with no long recipe needed.",
+        "items": {
+          "herb-lemon-pane": {
+            "title": "Herb & lemon pane",
+            "description": "Thyme, lemon and olive oil over the pane before it goes into the oven."
+          },
+          "cheese-tray": {
+            "title": "Cheesy pane tray",
+            "description": "Pane with mozzarella and tomato sauce, baked until the cheese melts."
+          },
+          "strips-ketchup": {
+            "title": "Strips with ketchup",
+            "description": "Air fry following the pack instructions and serve with ketchup or a sweet chilli sauce."
+          }
+        }
+      }
     },
     "about": {
-      "title": "About CUK!",
-      "description": "The CUK! story and how we work."
+      "title": "Our Story",
+      "eyebrow": "Our story",
+      "heroTitleLine1": "An Egyptian brand.",
+      "heroTitleLine2": "Simple.. Fresh",
+      "description": "CUK! is an Egyptian brand specialising in frozen chicken and meat products: pane and strips made with 100% natural ingredients — crispy outside, tender inside.",
+      "primaryCta": "View products",
+      "secondaryCta": "Where to find us",
+      "imageAlt": "Hands breading pane in the CUK! kitchen",
+      "values": [
+        {
+          "icon": "heart",
+          "title": "Egyptian brand",
+          "description": "Chicken and meat products made in Egypt."
+        },
+        {
+          "icon": "sliders",
+          "title": "Pane & strips",
+          "description": "What we make, made properly."
+        },
+        {
+          "icon": "leaf",
+          "title": "Natural ingredients",
+          "description": "100% natural, with nothing complicating the taste."
+        },
+        {
+          "icon": "shield",
+          "title": "Quality & safety",
+          "description": "Standards we stick to in every product."
+        }
+      ],
+      "story": {
+        "eyebrow": "The story",
+        "titleLine1": "The name on the logo",
+        "titleLine2": "is the whole idea",
+        "paragraphs": [
+          "CUK! is an Egyptian brand working on frozen chicken and meat products. We started with a simple idea: a product that tastes fresh, is ready in minutes, and needs no experience or long hours in the kitchen.",
+          "We make pane and strips, choose the ingredients, prepare the pack and aim for a crunch on the outside with tenderness inside. That's what earned us a place in so many homes.",
+          "Our slogan is “Simple.. Fresh”, and those two words guide every decision: 100% natural ingredients and a commitment to quality and food safety standards.",
+          "Our products are available in Egypt's leading supermarkets and hypermarkets, so you can find us close to home."
+        ]
+      },
+      "facts": {
+        "eyebrow": "What we stand for",
+        "title": "4 things that define CUK!",
+        "items": [
+          {
+            "title": "Simplicity",
+            "description": "100% natural ingredients, with nothing added that changes the taste."
+          },
+          {
+            "title": "Freshness",
+            "description": "Freezing locks in the taste and crunch until you're ready to cook."
+          },
+          {
+            "title": "Quality",
+            "description": "A commitment to quality and food safety standards at every stage."
+          },
+          {
+            "title": "Reach",
+            "description": "Available in Egypt's leading supermarkets and hypermarkets."
+          }
+        ]
+      },
+      "quality": {
+        "eyebrow": "Quality",
+        "titleLine1": "What we print on the pack",
+        "titleLine2": "is what's inside",
+        "imageAlt": "Crispy CUK! pane and strips",
+        "items": [
+          "100% natural ingredients, and the taste speaks for itself.",
+          "Quality and food safety standards we follow in every product.",
+          "Crispy outside and tender inside, without losing its crunch.",
+          "Ready in minutes in the oven or air fryer."
+        ]
+      },
+      "principles": {
+        "eyebrow": "Our principles",
+        "title": "3 things we never compromise on",
+        "items": [
+          {
+            "icon": "star",
+            "title": "Taste first",
+            "description": "Every decision starts with one question: will this make the taste better or not?"
+          },
+          {
+            "icon": "search",
+            "title": "Clarity",
+            "description": "The product, ingredients and weight are clear on every pack, with no big talk."
+          },
+          {
+            "icon": "heart",
+            "title": "Simplicity",
+            "description": "We don't add what isn't needed, not to the product and not to the way we talk about it."
+          }
+        ]
+      },
+      "banner": {
+        "imageAlt": "A table spread with CUK! pane and strips",
+        "logoAlt": "CUK!"
+      },
+      "cta": {
+        "title": "Try it today",
+        "description": "Find CUK! products in the freezer aisle of your nearest supermarket or hypermarket, or order from the store.",
+        "button": "Order from the store"
+      }
     },
     "contact": {
       "title": "Contact Us",

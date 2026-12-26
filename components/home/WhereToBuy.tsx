@@ -12,7 +12,7 @@ export default function WhereToBuy({ lang, dict }: WhereToBuyProps) {
   const hrefs = ["/contact", "/contact"];
 
   return (
-    <section className="container pb-20">
+    <section id="where-to-buy" className="container scroll-mt-28 pb-20">
       <div className="rounded-[28px] border border-[#00175F]/10 bg-[#f8f0d8] px-6 py-10 md:px-12 md:py-14">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>

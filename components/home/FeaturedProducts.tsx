@@ -29,7 +29,7 @@ export default function FeaturedProducts({
       </div>
 
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
-        {products.map((product) => {
+        {products.slice(0, 4).map((product) => {
           const label = productLabels[product.id];
 
           return (
@@ -38,7 +38,7 @@ export default function FeaturedProducts({
               className="group overflow-hidden rounded-2xl border border-[#00175F]/10 bg-white/30 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
             >
               <Link href={localizedHref(lang, `/store/${product.id}`)}>
-                <div className="relative aspect-square overflow-hidden bg-[#f8f0d8]">
+                <div className="relative aspect-square overflow-hidden bg-[#ffffff]">
                   <Image
                     src={product.image}
                     alt={label.name}
@@ -51,7 +51,7 @@ export default function FeaturedProducts({
                 <div className="p-4  bg-[#f8f0d8]">
                   <h3 className="font-black text-[#00175F]">{label.name}</h3>
                   <p className="mt-1 text-xs text-[#00175F]/50">
-                    {label.weight}
+                    {label.meta}
                   </p>
 
                   <div className="mt-4 flex items-center justify-between">

@@ -1,6 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
-import { localizedHref, type Locale } from "@/lib/locale";
 import type { Dictionary } from "@/lib/i18n";
+import { localizedHref, type Locale } from "@/lib/locale";
 
 type FooterProps = {
   lang: Locale;
@@ -8,46 +9,108 @@ type FooterProps = {
 };
 
 export default function Footer({ lang, dict }: FooterProps) {
+  const linkClass = "text-sm text-white/70 transition hover:text-cuk-orange";
+
   return (
-    <footer className="bg-[#00175F] text-[#FDF7E1]">
-      <div className="container grid gap-10 py-14 md:grid-cols-3">
+    <footer className="bg-cuk-navy text-cuk-cream">
+      <div className="container grid gap-10 py-12 md:grid-cols-2 md:py-16 lg:grid-cols-[1.35fr_1fr_1fr_1fr] lg:gap-8">
         <div>
           <Link
             href={localizedHref(lang, "/")}
-            className="text-4xl font-black italic"
+            className="inline-flex rounded-[22px] bg-cuk-cream px-5 py-3"
+            aria-label="CUK!"
           >
-            CUK<span className="text-[#F47800]">!</span>
+            <Image
+              src="/images/logo-cuk.png"
+              alt="CUK!"
+              width={220}
+              height={122}
+              className="h-auto w-40 md:w-44"
+            />
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-7 text-white/60">
+          <p className="mt-5 max-w-xs text-sm leading-7 text-white/60">
             {dict.tagline}
           </p>
         </div>
 
         <div>
-          <h3 className="mb-5 font-black text-[#F47800]">{dict.quickLinks}</h3>
-          <div className="grid grid-cols-2 gap-4">
-            {dict.links.map((link) => (
-              <Link
-                key={link.href}
-                href={localizedHref(lang, link.href)}
-                className="text-sm text-white/70 transition hover:text-white"
-              >
-                {link.label}
-              </Link>
+          <h3 className="mb-5 text-sm font-bold text-cuk-orange">
+            {dict.shopTitle}
+          </h3>
+          <ul className="space-y-3">
+            {dict.shopLinks.map((link) => (
+              <li key={link.label}>
+                <Link
+                  href={localizedHref(lang, link.href)}
+                  className={linkClass}
+                >
+                  {link.label}
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
         <div>
-          <h3 className="mb-5 font-black text-[#F47800]">{dict.contact}</h3>
-          <p className="text-sm leading-8 text-white/70">{dict.email}</p>
-          <p className="text-sm leading-8 text-white/70">{dict.follow}</p>
+          <h3 className="mb-5 text-sm font-bold text-cuk-orange">
+            {dict.companyTitle}
+          </h3>
+          <ul className="space-y-3">
+            {dict.companyLinks.map((link) => (
+              <li key={link.label}>
+                <Link
+                  href={localizedHref(lang, link.href)}
+                  className={linkClass}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="mb-5 text-sm font-bold text-cuk-orange">
+            {dict.contactTitle}
+          </h3>
+          <ul className="space-y-3 text-sm text-white/70">
+            <li>
+              <a
+                href="tel:01000000000"
+                className="transition hover:text-cuk-orange"
+                dir="ltr"
+              >
+                {dict.phone}
+              </a>
+            </li>
+            <li>
+              <a
+                href="mailto:hello@cuk.eg"
+                className="transition hover:text-cuk-orange"
+                dir="ltr"
+              >
+                {dict.emailLabel}
+              </a>
+            </li>
+            <li>{dict.country}</li>
+          </ul>
         </div>
       </div>
 
-      <div className="container flex flex-col justify-between gap-3 border-t border-white/15 py-5 text-xs text-white/50 sm:flex-row">
-        <span>{dict.rights}</span>
-        <span>{dict.slogan}</span>
+      <div className="border-t border-white/10">
+        <div className="container flex flex-col gap-5 py-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-2">
+            {dict.payments.map((payment) => (
+              <span
+                key={payment}
+                className="rounded-md border border-white/15 px-2.5 py-1.5 text-[10px] font-bold tracking-wide text-white/60"
+              >
+                {payment}
+              </span>
+            ))}
+          </div>
+          <p className="text-xs text-white/55">{dict.rights}</p>
+        </div>
       </div>
     </footer>
   );

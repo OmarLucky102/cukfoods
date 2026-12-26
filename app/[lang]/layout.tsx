@@ -4,6 +4,8 @@ import "../globals.css";
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import CartDrawer from "@/components/cart/CartDrawer";
+import { CartProvider } from "@/components/cart/CartProvider";
 import { getDictionary } from "@/lib/i18n";
 import { getDirection, hasLocale, locales } from "@/lib/locale";
 import { nohemi, alexandria, rakkas } from "../fonts";
@@ -43,10 +45,17 @@ export default async function RootLayout({
       className={`${nohemi.variable} ${alexandria.variable} ${rakkas.variable}`}
     >
       <body>
-        <AnnouncementBar text={dict.announcement} />
-        <Navbar lang={lang} dict={dict.nav} />
-        <main>{children}</main>
-        <Footer lang={lang} dict={dict.footer} />
+        <CartProvider>
+          <AnnouncementBar text={dict.announcement} />
+          <Navbar lang={lang} dict={dict.nav} />
+          <main>{children}</main>
+          <Footer lang={lang} dict={dict.footer} />
+          <CartDrawer
+            lang={lang}
+            labels={dict.cart}
+            productLabels={dict.products}
+          />
+        </CartProvider>
       </body>
     </html>
   );

@@ -1,8 +1,13 @@
 "use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { localizedHref, type Locale } from "@/lib/locale";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { useCart } from "@/components/cart/CartProvider";
+import Icon from "@/components/ui/Icon";
 import type { Dictionary } from "@/lib/i18n";
+import { localizedHref, type Locale } from "@/lib/locale";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 type NavbarProps = {
@@ -11,77 +16,127 @@ type NavbarProps = {
 };
 
 export default function Navbar({ lang, dict }: NavbarProps) {
+  const pathname = usePathname();
+  const { totalItems, openCart } = useCart();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   const links = [
     { label: dict.home, href: "/" },
-    { label: dict.products, href: "/store" },
-    { label: dict.recipes, href: "/recipes" },
+    { label: dict.store, href: "/store" },
     { label: dict.about, href: "/about" },
-    { label: dict.contact, href: "/contact" },
+    { label: dict.recipes, href: "/recipes" },
+    { label: dict.whereToBuy, href: "/#where-to-buy" },
   ];
 
+  function isActive(href: string) {
+    const target = localizedHref(lang, href);
+    if (href === "/") return pathname === target;
+    if (href.includes("#")) return false;
+    return pathname === target || pathname.startsWith(`${target}/`);
+  }
+
   return (
-    <header className="sticky top-0 z-50 border-b border-[#00175F]/10 bg-[#FDF7E1]/95 backdrop-blur">
-      <nav className="container flex min-h-[76px] items-center justify-between gap-5">
+    <header className="sticky top-0 z-50 border-b border-cuk-navy/10 bg-cuk-cream/95 backdrop-blur">
+      <nav className="container flex h-[78px] items-center justify-between gap-4 md:h-[94px]">
         <Link
           href={localizedHref(lang, "/")}
-          className="text-3xl font-black italic tracking-tighter text-[#002789]"
+          className="shrink-0"
+          aria-label="CUK!"
         >
           <Image
-            src={lang === "ar" ? "/images/logo-cuk-arabic.png" : "/images/logo-cuk.png"}
-            alt="Hero"
-            width={55}
-            height={55}
-          />        </Link>
+            src="/images/logo-cuk.png"
+            alt="CUK!"
+            width={190}
+            height={116}
+            priority
+            className="h-12 w-auto md:h-14"
+          />
+        </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-6 lg:flex xl:gap-8">
           {links.map((link) => (
             <Link
               key={link.href}
               href={localizedHref(lang, link.href)}
-              className="text-sm font-bold transition hover:text-[#E2121D]"
+              className={`relative py-2 text-sm font-bold transition hover:text-cuk-red ${
+                isActive(link.href) ? "text-cuk-red" : "text-cuk-navy"
+              }`}
             >
               {link.label}
+              {isActive(link.href) && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 -bottom-1.5 h-0.5 rounded-full bg-cuk-red"
+                />
+              )}
             </Link>
           ))}
         </div>
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher locale={lang} label={dict.changeLanguage} />
+
+          <button
+            type="button"
+            onClick={openCart}
+            aria-label={`${dict.cart}: ${totalItems}`}
+            className="relative flex h-10 items-center gap-2 rounded-full border border-cuk-navy/15 bg-white/30 px-3 text-xs font-bold text-cuk-navy transition hover:border-cuk-orange md:h-11 md:px-4"
+          >
+            <Icon name="cart" className="h-4 w-4" />
+            <span className="hidden md:inline">{dict.cart}</span>
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-cuk-red px-1 text-[10px] font-bold text-white">
+              {totalItems}
+            </span>
+          </button>
+
           <Link
             href={localizedHref(lang, "/store")}
-            className="rounded-full bg-[#F47800] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#d96800]"
+            className="hidden h-10 items-center rounded-full bg-cuk-orange px-5 text-xs font-bold text-white transition hover:bg-[#d96800] sm:inline-flex md:h-11 md:text-sm"
           >
             {dict.orderNow}
           </Link>
+
           <button
             type="button"
-            className="rounded-full border border-[#00175F]/15 px-3 py-2 text-xs font-bold md:hidden"
-            aria-label={dict.menu}
-            onClick={() => {
-              document.getElementById("mobile-menu")?.classList.toggle("hidden");
-            }}
+            aria-label={mobileOpen ? dict.closeMenu : dict.menu}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMobileOpen((open) => !open)}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-cuk-navy/15 text-cuk-navy lg:hidden"
           >
-            ☰
+            <Icon name={mobileOpen ? "close" : "menu"} />
           </button>
         </div>
       </nav>
 
-      <div
-        id="mobile-menu"
-        className="container hidden border-t border-[#00175F]/10 py-4 md:hidden"
-      >
-        <div className="flex flex-col gap-4">
-          {links.map((link) => (
+      {mobileOpen && (
+        <div
+          id="mobile-menu"
+          className="border-t border-cuk-navy/10 bg-cuk-cream lg:hidden"
+        >
+          <div className="container flex flex-col py-4">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={localizedHref(lang, link.href)}
+                onClick={() => setMobileOpen(false)}
+                className={`border-b border-cuk-navy/5 py-3 text-sm font-bold ${
+                  isActive(link.href) ? "text-cuk-red" : "text-cuk-navy"
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
             <Link
-              key={link.href}
-              href={localizedHref(lang, link.href)}
-              className="text-sm font-bold"
+              href={localizedHref(lang, "/store")}
+              onClick={() => setMobileOpen(false)}
+              className="mt-4 inline-flex items-center justify-center rounded-full bg-cuk-orange px-5 py-3 text-sm font-bold text-white"
             >
-              {link.label}
+              {dict.orderNow}
             </Link>
-          ))}
+          </div>
         </div>
-      </div>
+      )}
     </header>
   );
 }

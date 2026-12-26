@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+@theme {
+  --color-cuk-navy: #00175f;
+  --color-cuk-blue: #002789;
+  --color-cuk-orange: #f47800;
+  --color-cuk-red: #e2121d;
+  --color-cuk-cream: #fdf7e1;
+  --color-cuk-sand: #fbf3dd;
+}
+
 :root {
   --cuk-blue: #002789;
   --cuk-orange: #f47800;
@@ -95,5 +104,31 @@ a {
 
   to {
     transform: translateX(33.333%);
+  }
+}
+
+/* Hero food card flip */
+.flip-scene {
+  perspective: 1600px;
+}
+
+.flip-card {
+  transform-style: preserve-3d;
+  transition: transform 750ms cubic-bezier(0.22, 0.8, 0.26, 1);
+  will-change: transform;
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card {
+    transition-duration: 1ms;
   }
 }

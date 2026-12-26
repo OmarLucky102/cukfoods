@@ -19,11 +19,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   return (
     <>
       <Hero lang={lang} dict={dict.home.hero} />
-      <Banner
-        imageSrc="/images/food/home-crunch-band.png"
-        locale={lang}
-        dict={dict.home.banner}
-      />
+      <Banner dict={dict.home.banner} />
       <Marquee words={dict.home.marquee} />
       <FeaturedProducts
         lang={lang}

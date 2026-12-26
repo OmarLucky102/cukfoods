@@ -25,10 +25,10 @@ export type Product = {
 };
 
 export const products: Product[] = [
-  { id: "pane", name: "بانيه دجاج", meta: "مجمّد · 500 جم", price: 245, image: "/products/pane.png", tone: "blue" },
-  { id: "strips", name: "استربس دجاج", meta: "مجمّد · 400 جم", price: 225, image: "/products/strips.png", tone: "blue" },
-  { id: "pane-hot", name: "بانيه حار", meta: "مجمّد · 500 جم", price: 265, image: "/products/pane-hot.png", tone: "red", hot: true },
-  { id: "strips-hot", name: "استربس حار", meta: "مجمّد · 400 جم", price: 245, image: "/products/strips-hot.png", tone: "red", hot: true },
+  { id: "pane", name: "بانيه دجاج", meta: "مجمّد · 1000 جم", price: 245, image: "/products/pane.png", tone: "blue" },
+  { id: "strips", name: "استربس دجاج", meta: "مجمّد · 1000 جم", price: 225, image: "/products/strips.png", tone: "blue" },
+  { id: "pane-hot", name: "بانيه حار", meta: "مجمّد · 1000 جم", price: 265, image: "/products/pane-hot.png", tone: "red", hot: true },
+  { id: "strips-hot", name: "استربس حار", meta: "مجمّد · 1000 جم", price: 245, image: "/products/strips-hot.png", tone: "red", hot: true },
 ];
 
 export const features = [

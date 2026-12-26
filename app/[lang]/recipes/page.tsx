@@ -1,8 +1,26 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import SectionHeading from "@/components/ui/SectionHeading";
-import Button from "@/components/ui/Button";
+import Newsletter from "@/components/home/Newsletter";
+import RecipeIdeas from "@/components/recipes/RecipeIdeas";
+import RecipeLibrary from "@/components/recipes/RecipeLibrary";
+import RecipesHero from "@/components/recipes/RecipesHero";
+import RecipeTipsBanner from "@/components/recipes/RecipeTipsBanner";
 import { getDictionary } from "@/lib/i18n";
-import { hasLocale, localizedHref } from "@/lib/locale";
+import { hasLocale } from "@/lib/locale";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]/recipes">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+
+  const dict = getDictionary(lang);
+
+  return {
+    title: `${dict.pages.recipes.title} | CUK!`,
+    description: dict.pages.recipes.description,
+  };
+}
 
 export default async function RecipesPage({
   params,
@@ -13,15 +31,16 @@ export default async function RecipesPage({
   const dict = getDictionary(lang);
 
   return (
-    <section className="container section-padding">
-      <SectionHeading
-        eyebrow="CUK!"
-        title={dict.pages.recipes.title}
-        description={dict.pages.recipes.description}
+    <>
+      <RecipesHero
+        lang={lang}
+        dict={dict.pages.recipes}
+        labels={{ ...dict.common, ...dict.nav }}
       />
-      <Button href={localizedHref(lang, "/")} className="mt-6">
-        {dict.nav.home}
-      </Button>
-    </section>
+      <RecipeLibrary lang={lang} labels={dict.pages.recipes} />
+      <RecipeTipsBanner dict={dict.pages.recipes.tips} />
+      <RecipeIdeas dict={dict.pages.recipes.ideas} />
+      <Newsletter dict={dict.home.newsletter} />
+    </>
   );
 }
