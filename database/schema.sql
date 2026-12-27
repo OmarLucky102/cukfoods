@@ -109,6 +109,7 @@ CREATE TABLE IF NOT EXISTS payments (
   merchant_reference VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
   provider_intention_id VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NULL,
   provider_order_id VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NULL,
+  provider_client_secret VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NULL,
   provider_transaction_id VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NULL,
   integration_id BIGINT UNSIGNED NULL,
   amount_minor INT UNSIGNED NOT NULL,
@@ -137,6 +138,8 @@ CREATE TABLE IF NOT EXISTS payments (
 -- One row per verified Paymob callback. Insert only after HMAC verification;
 -- an invalid callback must not consume a provider_event_key.
 -- A duplicate callback is detected by the unique provider_event_key index.
+-- review_required marks a verified event that must not be applied
+-- automatically, such as an unexpected additional successful payment.
 CREATE TABLE IF NOT EXISTS payment_events (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   payment_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,
@@ -146,7 +149,7 @@ CREATE TABLE IF NOT EXISTS payment_events (
   provider_transaction_id VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NULL,
   payload JSON NOT NULL,
   hmac_valid TINYINT(1) NOT NULL DEFAULT 0,
-  processing_status ENUM('received', 'processed', 'ignored', 'failed') NOT NULL DEFAULT 'received',
+  processing_status ENUM('received', 'processed', 'ignored', 'failed', 'review_required') NOT NULL DEFAULT 'received',
   error_message VARCHAR(255) NULL,
   received_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   processed_at DATETIME(3) NULL,

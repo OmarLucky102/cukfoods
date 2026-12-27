@@ -20,6 +20,13 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Payments
+
+Paymob Egypt Unified Checkout setup, database migrations, Dashboard callback
+configuration, TEST payment steps, and manual reconciliation are documented in
+[`docs/payments.md`](docs/payments.md). Required environment variable names are
+listed in [`.env.example`](.env.example); never commit real values.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

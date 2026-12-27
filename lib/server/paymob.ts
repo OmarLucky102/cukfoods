@@ -1,0 +1,483 @@
+import "server-only";
+
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+import {
+  getPaymobHmacSecret,
+  getPaymobIntentionConfig,
+  getPaymobPublicKey,
+  PaymobConfigurationError,
+  type PaymobIntentionConfig,
+} from "@/lib/server/paymob-config";
+
+export const PAYMOB_API_BASE_URL = "https://accept.paymob.com";
+export const PAYMOB_CHECKOUT_BASE_URL = "https://eg.checkout.paymob.com/";
+const INTENTION_TIMEOUT_MS = 15_000;
+
+const PROVIDER_REJECTION_STATUSES = new Set([400, 401, 403, 404, 422]);
+
+export class PaymobProviderError extends Error {
+  readonly kind: "rejected" | "ambiguous";
+  readonly statusCode: number | null;
+
+  constructor(
+    kind: "rejected" | "ambiguous",
+    statusCode: number | null,
+    message: string
+  ) {
+    super(message);
+    this.name = "PaymobProviderError";
+    this.kind = kind;
+    this.statusCode = statusCode;
+  }
+}
+
+export type CreateIntentionInput = {
+  amountMinor: number;
+  currency: "EGP";
+  merchantReference: string;
+  paymentMethodIntegrationIds: number[];
+  locale: "ar" | "en";
+  orderId: string;
+  customer: {
+    name: string;
+    phone: string;
+    email: string | null;
+  };
+  address: {
+    governorate: string;
+    city: string;
+    addressLine1: string;
+    addressLine2: string | null;
+    building: string | null;
+    floor: string | null;
+    apartment: string | null;
+  };
+  items: Array<{
+    name: string;
+    amountMinor: number;
+    quantity: number;
+  }>;
+};
+
+export type CreatedIntention = {
+  intentionId: string;
+  providerOrderId: string;
+  clientSecret: string;
+  integrationId: number | null;
+};
+
+function truncateCodePoints(value: string, maxLength: number): string {
+  const points = Array.from(value.trim());
+  return points.slice(0, maxLength).join("");
+}
+
+function splitBillingName(fullName: string): {
+  firstName: string;
+  lastName: string;
+} {
+  const parts = fullName.trim().split(/\s+/).filter(Boolean);
+
+  if (parts.length === 0) {
+    return { firstName: "CUK", lastName: "Customer" };
+  }
+
+  const firstName = truncateCodePoints(parts[0], 50) || "CUK";
+  const lastName =
+    truncateCodePoints(parts.slice(1).join(" "), 50) || firstName;
+
+  return { firstName, lastName };
+}
+
+function optionalBillingValue(
+  value: string | null | undefined,
+  fallback: string
+): string {
+  return value && value.trim().length > 0 ? value.trim() : fallback;
+}
+
+function buildItems(
+  items: CreateIntentionInput["items"],
+  totalMinor: number
+): Array<{ name: string; amount: number; quantity: number }> | undefined {
+  if (items.length === 0) {
+    return undefined;
+  }
+
+  let sum = 0;
+  const normalized = [];
+
+  for (const item of items) {
+    if (
+      !Number.isInteger(item.amountMinor) ||
+      item.amountMinor < 1 ||
+      !Number.isInteger(item.quantity) ||
+      item.quantity < 1
+    ) {
+      return undefined;
+    }
+
+    sum += item.amountMinor;
+    normalized.push({
+      name: truncateCodePoints(item.name || "CUK! item", 50) || "CUK! item",
+      amount: item.amountMinor,
+      quantity: item.quantity,
+    });
+  }
+
+  if (sum !== totalMinor) {
+    return undefined;
+  }
+
+  return normalized;
+}
+
+function readIdentifier(
+  value: unknown,
+  label: string,
+  maxLength: number
+): string {
+  if (typeof value === "number" && Number.isSafeInteger(value) && value > 0) {
+    return String(value);
+  }
+
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+
+    if (trimmed.length > 0 && trimmed.length <= maxLength) {
+      return trimmed;
+    }
+  }
+
+  throw new PaymobProviderError(
+    "ambiguous",
+    200,
+    `Invalid ${label} in provider response`
+  );
+}
+
+function parseCreatedIntention(body: unknown): CreatedIntention {
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
+    throw new PaymobProviderError(
+      "ambiguous",
+      200,
+      "Provider returned an invalid intention response"
+    );
+  }
+
+  const record = body as Record<string, unknown>;
+  const intentionId = readIdentifier(record.id, "intention id", 100);
+  const clientSecretValue = record.client_secret;
+
+  if (typeof clientSecretValue !== "string") {
+    throw new PaymobProviderError(
+      "ambiguous",
+      200,
+      "Provider response is missing a client secret"
+    );
+  }
+
+  const clientSecret = clientSecretValue.trim();
+
+  if (clientSecret.length === 0 || clientSecret.length > 255) {
+    throw new PaymobProviderError(
+      "ambiguous",
+      200,
+      "Provider returned an invalid client secret"
+    );
+  }
+
+  let providerOrderIdValue: unknown = record.intention_order_id;
+
+  if (providerOrderIdValue === undefined || providerOrderIdValue === null) {
+    const keys = record.payment_keys;
+
+    if (Array.isArray(keys) && keys.length > 0) {
+      const first = keys[0];
+
+      if (
+        typeof first === "object" &&
+        first !== null &&
+        !Array.isArray(first)
+      ) {
+        providerOrderIdValue = (first as Record<string, unknown>).order_id;
+      }
+    }
+  }
+
+  const providerOrderId = readIdentifier(
+    providerOrderIdValue,
+    "provider order id",
+    100
+  );
+
+  let integrationId: number | null = null;
+  const paymentMethods = record.payment_methods;
+
+  if (Array.isArray(paymentMethods) && paymentMethods.length === 1) {
+    const method = paymentMethods[0];
+
+    if (
+      typeof method === "object" &&
+      method !== null &&
+      !Array.isArray(method)
+    ) {
+      const methodRecord = method as Record<string, unknown>;
+      const rawIntegrationId =
+        methodRecord.integration_id ?? methodRecord.integration;
+
+      if (
+        typeof rawIntegrationId === "number" &&
+        Number.isSafeInteger(rawIntegrationId) &&
+        rawIntegrationId > 0
+      ) {
+        integrationId = rawIntegrationId;
+      }
+    }
+  }
+
+  if (integrationId === null && Array.isArray(record.payment_keys)) {
+    const firstKey = record.payment_keys[0];
+
+    if (
+      typeof firstKey === "object" &&
+      firstKey !== null &&
+      !Array.isArray(firstKey)
+    ) {
+      const rawIntegrationId = (firstKey as Record<string, unknown>).integration;
+
+      if (
+        typeof rawIntegrationId === "number" &&
+        Number.isSafeInteger(rawIntegrationId) &&
+        rawIntegrationId > 0
+      ) {
+        integrationId = rawIntegrationId;
+      }
+    }
+  }
+
+  return {
+    intentionId,
+    providerOrderId,
+    clientSecret,
+    integrationId,
+  };
+}
+
+export async function createPaymobIntention(
+  input: CreateIntentionInput,
+  providedConfig?: PaymobIntentionConfig
+): Promise<{ intention: CreatedIntention; config: PaymobIntentionConfig }> {
+  const config = providedConfig ?? getPaymobIntentionConfig();
+  const billingName = splitBillingName(input.customer.name);
+  const items = buildItems(input.items, input.amountMinor);
+  const returnUrl = new URL(
+    `/${input.locale}/checkout/return/${encodeURIComponent(input.orderId)}`,
+    config.appBaseUrl
+  );
+
+  const notificationUrl = new URL(
+    "/api/webhooks/paymob",
+    config.appBaseUrl
+  ).toString();
+  const payload: Record<string, unknown> = {
+    amount: input.amountMinor,
+    currency: input.currency,
+    payment_methods: input.paymentMethodIntegrationIds,
+    billing_data: {
+      first_name: billingName.firstName,
+      last_name: billingName.lastName,
+      email: input.customer.email ?? "no-reply@cuk.eg",
+      phone_number: input.customer.phone,
+      street: optionalBillingValue(input.address.addressLine1, "NA"),
+      building: optionalBillingValue(input.address.building, "NA"),
+      floor: optionalBillingValue(input.address.floor, "NA"),
+      apartment: optionalBillingValue(input.address.apartment, "NA"),
+      city: optionalBillingValue(input.address.city, "NA"),
+      state: optionalBillingValue(input.address.governorate, "NA"),
+      country: "EG",
+      postal_code: "NA",
+    },
+    special_reference: input.merchantReference,
+    expiration: 3600,
+    notification_url: notificationUrl,
+    redirection_url: returnUrl.toString(),
+  };
+
+  if (items) {
+    payload.items = items;
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), INTENTION_TIMEOUT_MS);
+  let response: Response;
+
+  try {
+    response = await fetch(`${PAYMOB_API_BASE_URL}/v1/intention/`, {
+      method: "POST",
+      headers: {
+        Authorization: `Token ${config.secretKey}`,
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(payload),
+      cache: "no-store",
+      signal: controller.signal,
+    });
+  } catch {
+    throw new PaymobProviderError(
+      "ambiguous",
+      null,
+      "Payment provider request did not return a definitive response"
+    );
+  } finally {
+    clearTimeout(timeout);
+  }
+
+  let body: unknown = null;
+
+  try {
+    body = await response.json();
+  } catch {
+    body = null;
+  }
+
+  if (!response.ok) {
+    if (PROVIDER_REJECTION_STATUSES.has(response.status)) {
+      throw new PaymobProviderError(
+        "rejected",
+        response.status,
+        "Payment provider rejected the intention request"
+      );
+    }
+
+    throw new PaymobProviderError(
+      "ambiguous",
+      response.status,
+      "Payment provider returned an uncertain response"
+    );
+  }
+
+  const intention = parseCreatedIntention(body);
+
+  return { intention, config };
+}
+
+export function buildPaymobCheckoutUrl(
+  clientSecret: string,
+  publicKey?: string
+): string {
+  const key = publicKey ?? getPaymobPublicKey();
+  const url = new URL(PAYMOB_CHECKOUT_BASE_URL);
+  url.searchParams.set("publicKey", key);
+  url.searchParams.set("clientSecret", clientSecret);
+
+  return url.toString();
+}
+
+export function buildPaymobCheckoutUrlForConfig(
+  clientSecret: string,
+  config: Pick<PaymobIntentionConfig, "publicKey">
+): string {
+  return buildPaymobCheckoutUrl(clientSecret, config.publicKey);
+}
+
+const TRANSACTION_HMAC_FIELDS = [
+  ["amount_cents"],
+  ["created_at"],
+  ["currency"],
+  ["error_occured"],
+  ["has_parent_transaction"],
+  ["id"],
+  ["integration_id"],
+  ["is_3d_secure"],
+  ["is_auth"],
+  ["is_capture"],
+  ["is_refunded"],
+  ["is_standalone_payment"],
+  ["is_voided"],
+  ["order", "id"],
+  ["owner"],
+  ["pending"],
+  ["source_data", "pan"],
+  ["source_data", "sub_type"],
+  ["source_data", "type"],
+  ["success"],
+] as const;
+
+function readHmacField(
+  record: Record<string, unknown>,
+  path: readonly string[]
+): unknown {
+  let current: unknown = record;
+
+  for (const segment of path) {
+    if (
+      typeof current !== "object" ||
+      current === null ||
+      Array.isArray(current)
+    ) {
+      return undefined;
+    }
+
+    current = (current as Record<string, unknown>)[segment];
+  }
+
+  return current;
+}
+
+function serializeHmacValue(value: unknown): string {
+  if (value === null || value === undefined) {
+    return "";
+  }
+
+  if (typeof value === "boolean") {
+    return value ? "true" : "false";
+  }
+
+  if (typeof value === "number") {
+    return Number.isFinite(value) ? String(value) : "";
+  }
+
+  if (typeof value === "string") {
+    return value;
+  }
+
+  return "";
+}
+
+export function createPaymobTransactionHmacString(
+  transaction: Record<string, unknown>
+): string {
+  return TRANSACTION_HMAC_FIELDS.map((path) =>
+    serializeHmacValue(readHmacField(transaction, path))
+  ).join("");
+}
+
+export function verifyPaymobTransactionHmac(
+  transaction: Record<string, unknown>,
+  providedHmac: string | null | undefined,
+  hmacSecret?: string
+): boolean {
+  if (
+    typeof providedHmac !== "string" ||
+    !/^[0-9a-f]{128}$/i.test(providedHmac)
+  ) {
+    return false;
+  }
+
+  const secret = hmacSecret ?? getPaymobHmacSecret();
+  const expected = createHmac("sha512", secret)
+    .update(createPaymobTransactionHmacString(transaction), "utf8")
+    .digest("hex");
+  const providedBuffer = Buffer.from(providedHmac.toLowerCase(), "utf8");
+  const expectedBuffer = Buffer.from(expected, "utf8");
+
+  if (providedBuffer.length !== expectedBuffer.length) {
+    return false;
+  }
+
+  return timingSafeEqual(providedBuffer, expectedBuffer);
+}
+
+export { PaymobConfigurationError };

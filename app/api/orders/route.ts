@@ -2,6 +2,11 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 
 import {
+  ORDER_ACCESS_COOKIE_NAME,
+  ORDER_ACCESS_TTL_SECONDS,
+  createOrderAccessToken,
+} from "@/lib/server/order-access";
+import {
   OrderValidationError,
   validateCreateOrderRequest,
 } from "@/lib/server/order-validation";
@@ -55,10 +60,31 @@ export async function POST(request: Request) {
 
   try {
     const result = await createOrder(validatedOrder, idempotencyKey);
-
-    return NextResponse.json(result.order, {
+    const response = NextResponse.json(result.order, {
       status: result.created ? 201 : 200,
     });
+
+    try {
+      const accessToken = createOrderAccessToken(result.order.orderId);
+
+      response.cookies.set({
+        name: ORDER_ACCESS_COOKIE_NAME,
+        value: accessToken,
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+        path: "/api/orders",
+        maxAge: ORDER_ACCESS_TTL_SECONDS,
+      });
+    } catch {
+      // The order is already committed. Missing optional guest-access
+      // configuration must not turn a successful creation into a failure.
+      console.warn(
+        "[orders] Order created but guest order-access cookie was not issued"
+      );
+    }
+
+    return response;
   } catch (error) {
     console.error("[orders] Failed to create order:", error);
 

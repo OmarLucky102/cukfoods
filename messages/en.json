@@ -101,11 +101,64 @@
     },
     "submit": "Place order",
     "submitting": "Placing order…",
-    "success": {
-      "title": "Order received",
-      "description": "Your order has been created and is awaiting payment.",
+    "afterOrder": {
+      "title": "Order created",
+      "description": "Your order has been saved. Check its current payment status below.",
       "orderNumberLabel": "Order number",
       "totalLabel": "Total",
+      "paymentStatusLabel": "Payment status",
+      "continueShopping": "Continue shopping",
+      "states": {
+        "not_started": {
+          "title": "Payment not started",
+          "description": "Your order is saved and no payment has been started yet."
+        },
+        "pending": {
+          "title": "Payment pending",
+          "description": "We are waiting for payment confirmation. Confirmation appears only after it has been verified."
+        },
+        "confirmed": {
+          "title": "Payment confirmed",
+          "description": "Your payment has been confirmed and your order is paid."
+        },
+        "failed": {
+          "title": "Payment failed",
+          "description": "The last payment attempt did not succeed. You can start a new payment attempt."
+        }
+      }
+    },
+    "payment": {
+      "payNow": "Pay now",
+      "continuePayment": "Continue to payment",
+      "retryPayment": "Try payment again",
+      "starting": "Preparing payment…",
+      "redirecting": "Redirecting to Paymob…",
+      "checkingStatus": "Checking payment status…",
+      "errors": {
+        "notConfigured": "Payments are not configured yet. Please try again later.",
+        "inProgress": "Payment is already being prepared. Please wait a moment and try again.",
+        "rejected": "The payment provider rejected the request. Please try again.",
+        "uncertain": "We could not confirm payment initiation. Check the payment status before trying again.",
+        "reconciliation": "Payment initiation was not confirmed. Please check the payment status before trying again.",
+        "notPayable": "This order can no longer be paid. Please check its current status.",
+        "expired": "This order has expired and can no longer be paid.",
+        "stateChanged": "The payment status changed. We refreshed it below.",
+        "accessDenied": "Order access could not be verified. Use the same browser that placed the order.",
+        "requestFailed": "Unable to start payment. Please try again."
+      }
+    },
+    "return": {
+      "title": "Payment status",
+      "description": "We are checking the verified payment status for your order.",
+      "loading": "Loading trusted payment status…",
+      "orderNumberLabel": "Order number",
+      "totalLabel": "Total",
+      "paymentStatusLabel": "Payment status",
+      "invalidLink": "This payment return link is invalid. Return to the store to start again.",
+      "accessDenied": "We could not verify access to this order. Use the same browser that placed the order.",
+      "unavailable": "Unable to load payment status right now. Please try again.",
+      "refresh": "Refresh status",
+      "refreshHint": "Payment confirmation can take a moment. This page checks the verified server status automatically.",
       "continueShopping": "Continue shopping"
     }
   },
