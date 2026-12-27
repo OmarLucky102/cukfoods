@@ -659,5 +659,36 @@
       "title": "تواصل معنا",
       "description": "يسعدنا تواصلك معنا."
     }
-  }
+  },
+    "myOrders": {
+  "title": "طلباتي",
+  "subtitle": "تابع طلباتك السابقة وتعرّف على تفاصيلها.",
+  "phoneLabel": "رقم الموبايل",
+  "phonePlaceholder": "01xxxxxxxxx",
+  "search": "عرض طلباتي",
+  "searching": "جاري البحث...",
+  "searchError": "حدث خطأ أثناء البحث عن الطلبات.",
+  "invalidPhone": "من فضلك أدخل رقم موبايل مصري صحيح.",
+  "empty": "لم نعثر على طلبات مرتبطة بهذا الرقم.",
+  "order": "طلب",
+  "orderDate": "تاريخ الطلب",
+  "total": "الإجمالي",
+  "items": "المنتجات",
+  "quantity": "الكمية",
+  "paymentStatus": "حالة الدفع",
+  "orderStatus": "حالة الطلب",
+  "paymentMethod": "طريقة الدفع",
+  "paid": "تم الدفع",
+  "pending": "في انتظار الدفع",
+  "failed": "فشل الدفع",
+  "refunded": "تم استرداد المبلغ",
+  "new": "طلب جديد",
+  "confirmed": "تم التأكيد",
+  "preparing": "قيد التحضير",
+  "out_for_delivery": "خرج للتوصيل",
+  "delivered": "تم التوصيل",
+  "cancelled": "ملغي",
+  "unknown": "غير محدد",
+  "currency": "جنيه"
+    }
 }

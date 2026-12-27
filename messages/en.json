@@ -659,5 +659,38 @@
       "title": "Contact Us",
       "description": "We'd love to hear from you."
     }
-  }
+  },
+
+   "myOrders": {
+  "title": "My Orders",
+  "subtitle": "Track your previous orders and view their details.",
+  "phoneLabel": "Mobile Number",
+  "phonePlaceholder": "01xxxxxxxxx",
+  "search": "Find My Orders",
+  "searching": "Searching...",
+  "searchError": "Something went wrong while searching for your orders.",
+  "invalidPhone": "Please enter a valid Egyptian mobile number.",
+  "empty": "No orders were found for this number.",
+  "order": "Order",
+  "orderDate": "Order Date",
+  "total": "Total",
+  "items": "Items",
+  "quantity": "Quantity",
+  "paymentStatus": "Payment Status",
+  "orderStatus": "Order Status",
+  "paymentMethod": "Payment Method",
+  "paid": "Paid",
+  "pending": "Pending Payment",
+  "failed": "Payment Failed",
+  "refunded": "Refunded",
+  "new": "New",
+  "confirmed": "Confirmed",
+  "preparing": "Preparing",
+  "out_for_delivery": "Out for Delivery",
+  "delivered": "Delivered",
+  "cancelled": "Cancelled",
+  "unknown": "Unknown",
+  "currency": "EGP"
+}
+
 }
