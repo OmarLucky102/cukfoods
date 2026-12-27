@@ -236,7 +236,7 @@ function parseCallback(
 
   const method =
     typeof data.method === "string" &&
-    /^[A-Za-z0-9_-]{1,32}$/.test(data.method)
+      /^[A-Za-z0-9_-]{1,32}$/.test(data.method)
       ? data.method
       : null;
   const responseCode = readOptionalShortString(data.transactionResponseCode);
@@ -257,6 +257,10 @@ function parseCallback(
 }
 
 function ignoreReasonForEvent(event: string, status: string): string | null {
+  if (event === "refund") {
+    return status === "SUCCESS" ? null : "KASHIER_REFUND_NOT_SUCCESSFUL";
+  }
+
   const reversalReason = REVERSAL_EVENTS.get(event);
 
   if (reversalReason) {
@@ -433,14 +437,19 @@ export async function POST(request: NextRequest) {
       callback.event,
       callback.status
     );
+
     const result: PaymentResultStatus =
-      ignoreReason === null && callback.status === "SUCCESS"
-        ? "succeeded"
-        : "failed";
+      callback.event === "refund"
+        ? callback.status === "SUCCESS"
+          ? "refunded"
+          : "failed"
+        : ignoreReason === null && callback.status === "SUCCESS"
+          ? "succeeded"
+          : "failed";
     const applied = await applyVerifiedPaymentResult({
       paymentId: payment.paymentId,
       provider: "kashier",
-      providerEventKey: `kashier:transaction:${callback.transactionId}:${callback.status.toLowerCase()}`,
+      providerEventKey: `kashier:${callback.event}:transaction:${callback.transactionId}:${callback.status.toLowerCase()}`,
       eventType: `KASHIER_${callback.event.toUpperCase()}`,
       result,
       providerTransactionId: callback.transactionId,

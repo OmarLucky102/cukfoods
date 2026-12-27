@@ -17,8 +17,8 @@ export const PAYMENT_RESULT_STATUSES = [
   "failed",
   "expired",
   "cancelled",
+  "refunded",
 ] as const;
-
 export type PaymentResultStatus = (typeof PAYMENT_RESULT_STATUSES)[number];
 
 export type PaymentPhase = "not_started" | "pending" | "confirmed" | "failed";

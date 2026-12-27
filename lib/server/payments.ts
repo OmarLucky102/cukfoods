@@ -1246,7 +1246,7 @@ export async function applyVerifiedPaymentResult(
 
   if (
     ignoreReason === null &&
-    input.result === "succeeded" &&
+    (input.result === "succeeded" || input.result === "refunded") &&
     providerTransactionId === null
   ) {
     throw new PaymentRepositoryError(
@@ -1413,7 +1413,9 @@ export async function applyVerifiedPaymentResult(
       } else if (payment.status === "refunded") {
         processingStatus = "review_required";
         reason = "PAYMENT_ALREADY_REFUNDED";
-      } else {
+      }
+
+      else {
         // A verified success is authoritative even when an earlier callback
         // already marked this attempt failed/expired/cancelled, for example
         // when the customer retried inside the same Paymob hosted checkout.
@@ -1500,6 +1502,69 @@ export async function applyVerifiedPaymentResult(
 
             finalOrderStatus = "paid";
           }
+        }
+      }
+    }
+    else if (input.result === "refunded") {
+      if (payment.status !== "succeeded") {
+        processingStatus = "review_required";
+        reason = "REFUND_FOR_NON_SUCCEEDED_PAYMENT";
+      } else if (order.status !== "paid") {
+        processingStatus = "review_required";
+        reason = "REFUND_FOR_NON_PAID_ORDER";
+      } else if (!canTransitionPayment(payment.status, "refunded")) {
+        processingStatus = "review_required";
+        reason = "PAYMENT_TRANSITION_NOT_ALLOWED";
+      } else {
+        const [otherSuccessRows] = await connection.execute<ExistingIdRow[]>(
+          `SELECT id
+           FROM payments
+           WHERE order_id = ? AND status = 'succeeded' AND id <> ?
+           LIMIT 1
+           FOR UPDATE`,
+          [order.id, paymentId]
+        );
+
+        const [paymentUpdate] = await connection.execute(
+          `UPDATE payments
+           SET
+             status = 'refunded',
+             processed_at = UTC_TIMESTAMP(3)
+           WHERE id = ? AND status = 'succeeded'`,
+          [paymentId]
+        );
+
+        if (
+          "affectedRows" in paymentUpdate &&
+          Number(paymentUpdate.affectedRows) !== 1
+        ) {
+          throw new PaymentRepositoryError(
+            "PAYMENT_STATE_CONFLICT",
+            "Payment changed while applying a refund"
+          );
+        }
+
+        finalPaymentStatus = "refunded";
+
+        if (otherSuccessRows.length === 0) {
+          const [orderUpdate] = await connection.execute(
+            `UPDATE orders
+             SET status = 'refunded'
+             WHERE id = ? AND status = 'paid'`,
+            [order.id]
+          );
+
+          if (
+            "affectedRows" in orderUpdate &&
+            Number(orderUpdate.affectedRows) !== 1
+          ) {
+            throw new PaymentRepositoryError(
+              "PAYMENT_STATE_CONFLICT",
+              "Order changed while applying a refund"
+            );
+          }
+
+          finalOrderStatus = "refunded";
         }
       }
     } else {
