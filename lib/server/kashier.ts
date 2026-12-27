@@ -366,7 +366,7 @@ export async function createKashierPaymentSession(
     display: input.locale,
     allowedMethods: "card,wallet",
     defaultMethod: "card",
-    merchantRedirect: returnUrl,
+    merchantRedirect: encodeURIComponent(returnUrl),
     failureRedirect: true,
     description: "CUK! order payment",
     customer: {
