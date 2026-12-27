@@ -343,6 +343,10 @@ export async function POST(request: NextRequest) {
       return json({ error: "UNKNOWN_PAYMENT" }, 404);
     }
 
+    if (payment.provider !== "paymob") {
+      return json({ error: "CALLBACK_MISMATCH" }, 400);
+    }
+
     if (payment.merchantReference !== callback.merchantReference) {
       return json({ error: "CALLBACK_MISMATCH" }, 400);
     }
@@ -397,6 +401,7 @@ export async function POST(request: NextRequest) {
     const ignoreReason = reversalIgnoreReason(callback);
     const applied = await applyVerifiedPaymentResult({
       paymentId: payment.paymentId,
+      provider: "paymob",
       providerEventKey: `paymob:transaction:${callback.transactionId}:${eventKeySuffix(
         callback,
         result

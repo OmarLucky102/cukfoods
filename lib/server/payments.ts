@@ -5,6 +5,10 @@ import type { PoolConnection, RowDataPacket } from "mysql2/promise";
 
 import { getDbPool } from "@/lib/server/db";
 import {
+  getActivePaymentProvider,
+  type PaymentProvider,
+} from "@/lib/server/payment-provider";
+import {
   canTransitionPayment,
   isActivePaymentStatus,
   isPaymentResultStatus,
@@ -38,6 +42,7 @@ type PaymentRow = RowDataPacket & {
   id: string;
   order_id: string;
   attempt_no: number;
+  provider: PaymentProvider;
   status: PaymentStatus;
   merchant_reference: string;
   provider_intention_id: string | null;
@@ -92,6 +97,7 @@ export type PaymentAttempt = {
   paymentId: string;
   orderId: string;
   attemptNo: number;
+  provider: PaymentProvider;
   status: PaymentStatus;
   merchantReference: string;
   providerIntentionId: string | null;
@@ -207,6 +213,7 @@ function toPaymentAttempt(row: PaymentRow): PaymentAttempt {
     paymentId: row.id,
     orderId: row.order_id,
     attemptNo: Number(row.attempt_no),
+    provider: row.provider,
     status: row.status,
     merchantReference: row.merchant_reference,
     providerIntentionId: row.provider_intention_id,
@@ -257,6 +264,7 @@ async function lockPayment(
        id,
        order_id,
        attempt_no,
+       provider,
        status,
        merchant_reference,
        provider_intention_id,
@@ -296,9 +304,18 @@ async function lockPayment(
  * allocation for the same order.
  */
 export async function allocatePaymentAttempt(
-  orderIdInput: string
+  orderIdInput: string,
+  providerInput?: PaymentProvider
 ): Promise<{ attempt: PaymentAttempt; created: boolean }> {
   const orderId = requireUuid(orderIdInput, "Order id");
+  const provider = providerInput ?? getActivePaymentProvider();
+
+  if (provider !== "paymob" && provider !== "kashier") {
+    throw new PaymentRepositoryError(
+      "INVALID_PAYMENT_INPUT",
+      "Payment provider is invalid"
+    );
+  }
   const pool = getDbPool();
   const connection = await pool.getConnection();
 
@@ -338,6 +355,7 @@ export async function allocatePaymentAttempt(
          id,
          order_id,
          attempt_no,
+         provider,
          status,
          merchant_reference,
          provider_intention_id,
@@ -406,11 +424,12 @@ export async function allocatePaymentAttempt(
          merchant_reference,
          amount_minor,
          currency
-       ) VALUES (?, ?, ?, 'paymob', 'initiated', ?, ?, 'EGP')`,
+       ) VALUES (?, ?, ?, ?, 'initiated', ?, ?, 'EGP')`,
       [
         paymentId,
         orderId,
         nextAttemptNo,
+        provider,
         merchantReference,
         order.total_minor,
       ]
@@ -423,6 +442,7 @@ export async function allocatePaymentAttempt(
         paymentId,
         orderId,
         attemptNo: nextAttemptNo,
+        provider,
         status: "initiated",
         merchantReference,
         providerIntentionId: null,
@@ -650,6 +670,7 @@ export async function recordPaymentIntention(
          id,
          order_id,
          attempt_no,
+         provider,
          status,
          merchant_reference,
          provider_intention_id,
@@ -765,6 +786,7 @@ export async function claimPaymentAttemptForIntention(
            id,
            order_id,
            attempt_no,
+           provider,
            status,
            merchant_reference,
            provider_intention_id,
@@ -897,6 +919,7 @@ export async function failPaymentAttempt(
          id,
          order_id,
          attempt_no,
+         provider,
          status,
          merchant_reference,
          provider_intention_id,
@@ -1033,6 +1056,7 @@ export async function getPaymentInitiationContext(
 export type PaymobWebhookPayment = {
   paymentId: string;
   orderId: string;
+  provider: PaymentProvider;
   status: PaymentStatus;
   merchantReference: string;
   providerIntentionId: string | null;
@@ -1049,6 +1073,7 @@ export type PaymobWebhookPayment = {
 type PaymobWebhookPaymentRow = RowDataPacket & {
   id: string;
   order_id: string;
+  provider: PaymentProvider;
   status: PaymentStatus;
   merchant_reference: string;
   provider_intention_id: string | null;
@@ -1065,6 +1090,7 @@ type PaymobWebhookPaymentRow = RowDataPacket & {
 const WEBHOOK_PAYMENT_SELECT = `SELECT
   p.id,
   p.order_id,
+  p.provider,
   p.status,
   p.merchant_reference,
   p.provider_intention_id,
@@ -1089,6 +1115,7 @@ function toPaymobWebhookPayment(
   return {
     paymentId: row.id,
     orderId: row.order_id,
+    provider: row.provider,
     status: row.status,
     merchantReference: row.merchant_reference,
     providerIntentionId: row.provider_intention_id,
@@ -1144,6 +1171,7 @@ export async function getPaymentByMerchantReference(
 
 export type VerifiedPaymentResultInput = {
   paymentId: string;
+  provider?: PaymentProvider;
   providerEventKey: string;
   eventType: string;
   result: PaymentResultStatus;
@@ -1285,6 +1313,16 @@ export async function applyVerifiedPaymentResult(
     const payment = await lockPayment(connection, paymentId, identity.order_id);
 
     if (
+      input.provider !== undefined &&
+      input.provider !== payment.provider
+    ) {
+      throw new PaymentRepositoryError(
+        "PAYMENT_PROVIDER_ID_CONFLICT",
+        "Payment belongs to a different provider"
+      );
+    }
+
+    if (
       payment.provider_order_id !== null &&
       providerOrderId !== null &&
       payment.provider_order_id !== providerOrderId
@@ -1317,9 +1355,10 @@ export async function applyVerifiedPaymentResult(
            payload,
            hmac_valid,
            processing_status
-         ) VALUES (?, 'paymob', ?, ?, ?, ?, 1, 'received')`,
+         ) VALUES (?, ?, ?, ?, ?, ?, 1, 'received')`,
         [
           paymentId,
+          payment.provider,
           providerEventKey,
           eventType,
           providerTransactionId,

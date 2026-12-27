@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 import {
   ORDER_ACCESS_COOKIE_NAME,
-  verifyOrderAccessToken,
+  verifyOrderAccessCookie,
 } from "@/lib/server/order-access";
 import { getOrderPaymentView } from "@/lib/server/payments";
 
@@ -17,10 +17,10 @@ export async function GET(
   context: RouteContext<"/api/orders/[orderId]/payment-status">
 ) {
   const { orderId } = await context.params;
-  const accessToken = request.cookies.get(ORDER_ACCESS_COOKIE_NAME)?.value;
+  const accessCookie = request.cookies.get(ORDER_ACCESS_COOKIE_NAME)?.value;
 
   try {
-    if (!verifyOrderAccessToken(accessToken, orderId)) {
+    if (!verifyOrderAccessCookie(accessCookie, orderId)) {
       return noStoreJson(
         {
           error: "ORDER_ACCESS_DENIED",

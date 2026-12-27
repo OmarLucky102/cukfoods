@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import PaymentReturnStatus from "@/components/checkout/PaymentReturnStatus";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/locale";
+import { readReturnOrderId } from "@/lib/payment-client";
 
 type PaymentReturnQueryProps = {
   lang: Locale;
@@ -20,7 +21,7 @@ export default function PaymentReturnQuery({
   labels,
 }: PaymentReturnQueryProps) {
   const searchParams = useSearchParams();
-  const orderId = searchParams.get("orderId") ?? "";
+  const orderId = readReturnOrderId(searchParams);
 
   return <PaymentReturnStatus lang={lang} orderId={orderId} labels={labels} />;
 }

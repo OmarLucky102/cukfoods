@@ -58,9 +58,8 @@ export default function Navbar({ lang, dict }: NavbarProps) {
             <Link
               key={link.href}
               href={localizedHref(lang, link.href)}
-              className={`relative py-2 text-sm font-bold transition hover:text-cuk-red ${
-                isActive(link.href) ? "text-cuk-red" : "text-cuk-navy"
-              }`}
+              className={`relative py-2 text-sm font-bold transition hover:text-cuk-red ${isActive(link.href) ? "text-cuk-red" : "text-cuk-navy"
+                }`}
             >
               {link.label}
               {isActive(link.href) && (
@@ -95,6 +94,12 @@ export default function Navbar({ lang, dict }: NavbarProps) {
           >
             {dict.orderNow}
           </Link>
+          <Link
+            href={localizedHref(lang, "/my-orders")}
+            className="inline-flex items-center justify-center rounded-full bg-[#ffffff]  px-5 py-3 text-sm font-bold border-1 "
+          >
+            {dict.myOrders}
+          </Link>
 
           <button
             type="button"
@@ -120,9 +125,8 @@ export default function Navbar({ lang, dict }: NavbarProps) {
                 key={link.href}
                 href={localizedHref(lang, link.href)}
                 onClick={() => setMobileOpen(false)}
-                className={`border-b border-cuk-navy/5 py-3 text-sm font-bold ${
-                  isActive(link.href) ? "text-cuk-red" : "text-cuk-navy"
-                }`}
+                className={`border-b border-cuk-navy/5 py-3 text-sm font-bold ${isActive(link.href) ? "text-cuk-red" : "text-cuk-navy"
+                  }`}
               >
                 {link.label}
               </Link>
@@ -135,6 +139,8 @@ export default function Navbar({ lang, dict }: NavbarProps) {
               {dict.orderNow}
             </Link>
           </div>
+
+
         </div>
       )}
     </header>

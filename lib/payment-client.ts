@@ -44,6 +44,13 @@ export function isPaymentPhase(value: unknown): value is CheckoutPaymentPhase {
   );
 }
 
+export function readReturnOrderId(query: {
+  get(name: string): string | null;
+}): string {
+  const orderId = query.get("orderId");
+  return typeof orderId === "string" ? orderId.trim() : "";
+}
+
 function isOrderStatus(value: unknown): value is TrustedOrderStatus {
   return (
     typeof value === "string" &&
@@ -101,6 +108,37 @@ export function isPaymobCheckoutUrl(value: unknown): value is string {
   } catch {
     return false;
   }
+}
+
+export function isKashierCheckoutUrl(value: unknown): value is string {
+  if (typeof value !== "string") {
+    return false;
+  }
+
+  try {
+    const url = new URL(value);
+    const sessionId = url.pathname.startsWith("/sessions/")
+      ? url.pathname.slice("/sessions/".length)
+      : "";
+
+    return (
+      url.protocol === "https:" &&
+      url.hostname === "payments.kashier.io" &&
+      url.port === "" &&
+      url.search === "" &&
+      /^[A-Za-z0-9._~-]{1,100}$/.test(sessionId) &&
+      !sessionId.includes("/") &&
+      /^kcs_(?:test|live)_[A-Za-z0-9._~-]{1,220}$/.test(
+        url.hash.startsWith("#") ? url.hash.slice(1) : ""
+      )
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function isPaymentCheckoutUrl(value: unknown): value is string {
+  return isPaymobCheckoutUrl(value) || isKashierCheckoutUrl(value);
 }
 
 export function mapPaymentStartError(errorCode: unknown): PaymentErrorKey {

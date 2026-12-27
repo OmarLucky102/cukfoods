@@ -13,22 +13,115 @@ import {
 export const PAYMOB_API_BASE_URL = "https://accept.paymob.com";
 export const PAYMOB_CHECKOUT_BASE_URL = "https://eg.checkout.paymob.com/";
 const INTENTION_TIMEOUT_MS = 15_000;
+const MAX_PROVIDER_DETAIL_LENGTH = 180;
+const PROVIDER_ERROR_STRING_KEYS = ["detail", "message", "error", "code"] as const;
+const PROVIDER_FIELD_ERROR_KEYS = [
+  "items",
+  "billing_data",
+  "payment_methods",
+  "amount",
+  "currency",
+  "special_reference",
+  "notification_url",
+  "redirection_url",
+  "expiration",
+] as const;
 
-const PROVIDER_REJECTION_STATUSES = new Set([400, 401, 403, 404, 422]);
+export function isDefiniteProviderRejectionStatus(status: number): boolean {
+  // All 4xx responses except request timeout (408) and rate limiting (429)
+  // indicate the provider rejected the request before creating an intention.
+  return status >= 400 && status < 500 && status !== 408 && status !== 429;
+}
+
+function sanitizeProviderDetail(value: string): string | null {
+  const cleaned = value
+    .replace(/[\u0000-\u001f\u007f]+/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(
+      /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,
+      "[redacted-email]"
+    )
+    .replace(/\+?\d[\d\s()-]{8,}\d/g, "[redacted-number]")
+    .replace(
+      /\b(token|secret|bearer|password|api[_-]?key|authorization)\b\s*[:=]?\s*\S+/gi,
+      "$1=[redacted]"
+    )
+    .replace(/\b[A-Za-z0-9_-]{32,}\b/g, "[redacted]")
+    .trim();
+
+  if (cleaned.length === 0) {
+    return null;
+  }
+
+  return cleaned.length > MAX_PROVIDER_DETAIL_LENGTH
+    ? `${cleaned.slice(0, MAX_PROVIDER_DETAIL_LENGTH - 1)}…`
+    : cleaned;
+}
+
+export function extractSanitizedProviderErrorDetail(
+  body: unknown
+): string | null {
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
+    return null;
+  }
+
+  const record = body as Record<string, unknown>;
+
+  for (const key of PROVIDER_ERROR_STRING_KEYS) {
+    const value = record[key];
+
+    if (typeof value === "string") {
+      const detail = sanitizeProviderDetail(value);
+
+      if (detail) {
+        return detail;
+      }
+    }
+  }
+
+  const fieldNames: string[] = [];
+
+  for (const key of PROVIDER_FIELD_ERROR_KEYS) {
+    const value = record[key];
+
+    if (typeof value === "object" && value !== null && !Array.isArray(value)) {
+      for (const field of Object.keys(value as Record<string, unknown>)) {
+        if (/^[A-Za-z0-9_]{1,40}$/.test(field)) {
+          fieldNames.push(`${key}.${field}`);
+        }
+      }
+    } else if (Array.isArray(value) && fieldNames.length < 8) {
+      fieldNames.push(key);
+    }
+
+    if (fieldNames.length >= 8) {
+      break;
+    }
+  }
+
+  if (fieldNames.length > 0) {
+    return `invalid fields: ${fieldNames.slice(0, 8).join(", ")}`;
+  }
+
+  return null;
+}
 
 export class PaymobProviderError extends Error {
   readonly kind: "rejected" | "ambiguous";
   readonly statusCode: number | null;
+  readonly providerDetail: string | null;
 
   constructor(
     kind: "rejected" | "ambiguous",
     statusCode: number | null,
-    message: string
+    message: string,
+    providerDetail: string | null = null
   ) {
     super(message);
     this.name = "PaymobProviderError";
     this.kind = kind;
     this.statusCode = statusCode;
+    this.providerDetail = providerDetail;
   }
 }
 
@@ -65,6 +158,7 @@ export type CreatedIntention = {
   providerOrderId: string;
   clientSecret: string;
   integrationId: number | null;
+  integrationIds: number[];
 };
 
 function truncateCodePoints(value: string, maxLength: number): string {
@@ -211,47 +305,57 @@ function parseCreatedIntention(body: unknown): CreatedIntention {
     100
   );
 
-  let integrationId: number | null = null;
-  const paymentMethods = record.payment_methods;
-
-  if (Array.isArray(paymentMethods) && paymentMethods.length === 1) {
-    const method = paymentMethods[0];
+  const integrationIds: number[] = [];
+  const addIntegrationId = (value: unknown) => {
+    let integrationId: number | null = null;
 
     if (
-      typeof method === "object" &&
-      method !== null &&
-      !Array.isArray(method)
+      typeof value === "number" &&
+      Number.isSafeInteger(value) &&
+      value > 0
     ) {
-      const methodRecord = method as Record<string, unknown>;
-      const rawIntegrationId =
-        methodRecord.integration_id ?? methodRecord.integration;
+      integrationId = value;
+    } else if (
+      typeof value === "string" &&
+      /^[1-9]\d*$/.test(value.trim()) &&
+      Number.isSafeInteger(Number(value.trim())) &&
+      Number(value.trim()) > 0
+    ) {
+      integrationId = Number(value.trim());
+    }
 
+    if (
+      integrationId !== null &&
+      !integrationIds.includes(integrationId)
+    ) {
+      integrationIds.push(integrationId);
+    }
+  };
+  const paymentMethods = record.payment_methods;
+
+  if (Array.isArray(paymentMethods)) {
+    for (const method of paymentMethods) {
       if (
-        typeof rawIntegrationId === "number" &&
-        Number.isSafeInteger(rawIntegrationId) &&
-        rawIntegrationId > 0
+        typeof method === "object" &&
+        method !== null &&
+        !Array.isArray(method)
       ) {
-        integrationId = rawIntegrationId;
+        const methodRecord = method as Record<string, unknown>;
+        addIntegrationId(methodRecord.integration_id ?? methodRecord.integration);
+      } else {
+        addIntegrationId(method);
       }
     }
   }
 
-  if (integrationId === null && Array.isArray(record.payment_keys)) {
-    const firstKey = record.payment_keys[0];
-
-    if (
-      typeof firstKey === "object" &&
-      firstKey !== null &&
-      !Array.isArray(firstKey)
-    ) {
-      const rawIntegrationId = (firstKey as Record<string, unknown>).integration;
-
+  if (integrationIds.length === 0 && Array.isArray(record.payment_keys)) {
+    for (const paymentKey of record.payment_keys) {
       if (
-        typeof rawIntegrationId === "number" &&
-        Number.isSafeInteger(rawIntegrationId) &&
-        rawIntegrationId > 0
+        typeof paymentKey === "object" &&
+        paymentKey !== null &&
+        !Array.isArray(paymentKey)
       ) {
-        integrationId = rawIntegrationId;
+        addIntegrationId((paymentKey as Record<string, unknown>).integration);
       }
     }
   }
@@ -260,7 +364,8 @@ function parseCreatedIntention(body: unknown): CreatedIntention {
     intentionId,
     providerOrderId,
     clientSecret,
-    integrationId,
+    integrationId: integrationIds.length === 1 ? integrationIds[0] : null,
+    integrationIds,
   };
 }
 
@@ -343,18 +448,22 @@ export async function createPaymobIntention(
   }
 
   if (!response.ok) {
-    if (PROVIDER_REJECTION_STATUSES.has(response.status)) {
+    const providerDetail = extractSanitizedProviderErrorDetail(body);
+
+    if (isDefiniteProviderRejectionStatus(response.status)) {
       throw new PaymobProviderError(
         "rejected",
         response.status,
-        "Payment provider rejected the intention request"
+        "Payment provider rejected the intention request",
+        providerDetail
       );
     }
 
     throw new PaymobProviderError(
       "ambiguous",
       response.status,
-      "Payment provider returned an uncertain response"
+      "Payment provider returned an uncertain response",
+      providerDetail
     );
   }
 

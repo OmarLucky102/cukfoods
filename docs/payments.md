@@ -30,10 +30,17 @@ file. Never commit values or print them in logs.
 | `PAYMOB_SECRET_KEY` | Paymob Secret Key for the selected mode (Test/Live), sent as `Authorization: Token ...` to `POST https://accept.paymob.com/v1/intention/`. |
 | `PAYMOB_PUBLIC_KEY` | Paymob Public Key for the same mode, used in the Unified Checkout redirect URL. |
 | `PAYMOB_HMAC_SECRET` | Paymob HMAC Secret for the same account/mode. Used to verify POST transaction callbacks. |
-| `PAYMOB_INTEGRATION_IDS` | Comma-separated Payment Integration IDs for the selected mode. |
+| `PAYMOB_INTEGRATION_IDS` | Comma-separated Payment Integration IDs for the selected mode (for example Card and Wallet). IDs are parsed as positive integers, de-duplicated, and sent as numeric values in the Intention `payment_methods` array. |
 
 `PAYMOB_API_KEY` is **not** required by the application runtime. It is only
 needed by an operator performing the documented manual inquiry fallback below.
+
+Paymob only exposes payment methods that are enabled and eligible on the
+merchant account in the same mode as the selected key. If a method is missing
+from the returned intention `payment_methods`, verify its Integration ID in
+**Settings → Payment Integrations** (Test/Live mode must match the key) and
+confirm the integration itself is active. Do not add client-side placeholders
+for methods that Paymob has not returned.
 
 The Test/Live mode is determined by the keys and integration IDs used. Use a
 Test-mode Secret Key, Public Key, HMAC Secret, and Test Integration IDs while
@@ -112,8 +119,16 @@ SHOW COLUMNS FROM payments LIKE 'provider_client_secret';
 ## Application flow
 
 1. `POST /api/orders` validates the order server-side, reads product prices
-   from application code, commits the order, and sets the signed HttpOnly
-   guest cookie `cuk_order_access` scoped to `/api/orders`.
+   from application code, commits the order, and adds a signed per-order token
+   to the HttpOnly guest cookie `cuk_order_access` scoped to `/api/orders`.
+   The cookie stores a bounded collection of individually HMAC-verified tokens
+   (while still accepting the previous single-token format), so creating a new
+   order for the same guest does not remove access to earlier orders. The
+   checkout then clears the cart and navigates to the stable order URL
+   `/{lang}/checkout/order/{orderId}`. Refreshing that URL restores the order
+   number, total, and trusted payment status from
+   `GET /api/orders/[orderId]/payment-status` without creating a new order.
+   "Continue shopping" returns to the store with a fresh cart for a new order.
 2. `POST /api/orders/[orderId]/payments` verifies the guest cookie, allocates
    or reuses one active payment attempt under an order row lock, commits the
    claim (`initiated → pending`) before calling Paymob, and creates the
@@ -125,6 +140,10 @@ SHOW COLUMNS FROM payments LIKE 'provider_client_secret';
      `https://eg.checkout.paymob.com/?publicKey=...&clientSecret=...`.
    - The client secret is stored on the attempt so a repeated request resumes
      the same hosted checkout while the attempt is active.
+   - `PAYMOB_INTEGRATION_IDS` are sent as numeric IDs in `payment_methods`.
+     Paymob's response `payment_methods` contains only the integrations it
+     actually accepted; if an enabled integration is not returned, correct the
+     Integration ID or account configuration in the Paymob Dashboard.
    - If the provider rejects the request definitively, the attempt is marked
      failed. If the outcome is ambiguous (timeout, connection loss, 5xx,
      invalid response), the attempt stays pending and requires reconciliation;
@@ -167,14 +186,19 @@ SHOW COLUMNS FROM payments LIKE 'provider_client_secret';
    `currency`, and `paymentPhase`, with `Cache-Control: no-store`. The pages
    poll every 3 seconds while status is pending, expose a manual refresh
    button, support Arabic/English RTL/LTR text, and show confirmation only
-   after the server has verified the callback.
+   after the server has verified the callback. The same trusted status loads
+   on the order confirmation page `/{lang}/checkout/order/{orderId}`, which
+   also provides the "Pay now"/retry action and survives a page refresh.
 
 ## Protections summary
 
 - Paymob keys, HMAC secret, integration IDs, and `APP_BASE_URL` are read on the
   server only; values are never returned to the client.
-- Guest access is a signed, expiring, HttpOnly cookie bound to the order UUID.
-  Only the browser that created the order can start payment or read its status.
+- Guest access is one or more signed, expiring, HttpOnly tokens bound to
+  their order UUIDs inside `cuk_order_access`. Each token is HMAC-verified
+  independently, and only the browser holding the token for that order can
+  start payment or read its status. A new order adds a token without
+  invalidating tokens for earlier orders.
 - Amounts and currency are read from the database. The browser cannot change
   the charged amount or product price.
 - Order allocation and attempt claiming use database transactions and row
@@ -193,7 +217,41 @@ Use this only when a verified callback was missed or when an intention request
 timed out ambiguously (an active `pending` attempt with
 `provider_client_secret` and/or `provider_intention_id` still `NULL`). Do not
 start a second attempt or manually mark an order paid without checking Paymob
-first. Reconciliation uses only Paymob's documented Transaction Inquiry APIs.
+first. Reconciliation uses only Paymob's documented Transaction Inquiry APIs,
+or the application server log for a definite rejection response to that exact
+attempt when no provider identifiers were stored.
+
+An executable, targeted recovery helper is available at
+`scripts/reconcile-payment.mjs`. It requires one explicit payment UUID and one
+evidence mode, locks the order and payment rows in a transaction, validates the
+evidence against the stored attempt, and never performs bulk updates or
+deletes. Always run it first without `--apply` for a dry run.
+
+```bash
+# Definite rejection recorded in the server log for this exact attempt
+# (only allowed while the attempt has no provider IDs).
+node --env-file=.env.local scripts/reconcile-payment.mjs \
+  --payment-id <payment_uuid> --rejected-http-status 406
+
+# Add --apply to commit the single targeted change.
+node --env-file=.env.local scripts/reconcile-payment.mjs \
+  --payment-id <payment_uuid> --rejected-http-status 406 --apply
+
+# Authoritative Paymob inquiry using PAYMOB_API_KEY from the operator shell.
+# This path requires database credentials in the environment and the API key.
+PAYMOB_API_KEY=... node --env-file=.env.local scripts/reconcile-payment.mjs \
+  --payment-id <payment_uuid> --fetch-inquiry
+
+# Or validate a saved inquiry JSON response (never commit or paste the file).
+node --env-file=.env.local scripts/reconcile-payment.mjs \
+  --payment-id <payment_uuid> --inquiry-file /secure/tmp/inquiry.json
+```
+
+The helper prints only a sanitized decision/outcome line and never prints
+secrets, customer data, or raw provider payloads. It records an
+`event_type = 'RECONCILIATION'` event with `hmac_valid = 0` because operator
+inquiry evidence is not an HMAC-signed callback. Use the manual checklist below
+when performing an inquiry without the helper.
 
 ### 1. Inspect the stored attempt
 
@@ -290,6 +348,14 @@ Decision rules:
   `failure_message = 'Verified via Paymob transaction inquiry'`,
   `processed_at = UTC_TIMESTAMP(3)`) so the customer can start a fresh
   attempt. Do not change the order status.
+- **Definite rejection logged for the exact attempt (`4xx` other than
+  `408`/`429`), no provider identifiers stored**: the provider rejected the
+  intention request before creating one. Only when the server log ties that
+  status to the specific payment attempt, mark that single attempt failed
+  (`failure_code = 'PAYMOB_REJECTED_<status>'`) and record a sanitized
+  reconciliation event. Do not use this shortcut if an intention ID, provider
+  order ID, client secret, or transaction ID exists; use the inquiry path
+  instead.
 - **`pending = true` or inquiry unavailable/ambiguous**: leave the attempt
   pending and re-run the inquiry later. Do not create a second intention or
   mark the attempt failed.
@@ -306,7 +372,8 @@ Decision rules:
   4. set the order to `paid` with `paid_at = COALESCE(paid_at, UTC_TIMESTAMP(3))`;
   5. insert a `payment_events` row with a unique key such as
      `paymob:reconcile:transaction:<transaction_id>:succeeded`,
-     `event_type = 'RECONCILIATION'`, sanitized payload, `hmac_valid = 1`,
+     `event_type = 'RECONCILIATION'`, sanitized payload, `hmac_valid = 0`
+     (operator inquiry evidence is not a signed callback),
      `processing_status = 'processed'`;
   6. commit.
   If another successful payment already exists, record the inquiry as

@@ -1,9 +1,10 @@
 import { randomUUID } from "node:crypto";
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
 import {
   ORDER_ACCESS_COOKIE_NAME,
   ORDER_ACCESS_TTL_SECONDS,
+  addOrderAccessTokenToCookie,
   createOrderAccessToken,
 } from "@/lib/server/order-access";
 import {
@@ -12,7 +13,7 @@ import {
 } from "@/lib/server/order-validation";
 import { createOrder } from "@/lib/server/orders";
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   let payload: unknown;
 
   try {
@@ -66,10 +67,18 @@ export async function POST(request: Request) {
 
     try {
       const accessToken = createOrderAccessToken(result.order.orderId);
+      const existingCookie = request.cookies.get(
+        ORDER_ACCESS_COOKIE_NAME
+      )?.value;
+      const cookieValue = addOrderAccessTokenToCookie(
+        existingCookie,
+        result.order.orderId,
+        accessToken
+      );
 
       response.cookies.set({
         name: ORDER_ACCESS_COOKIE_NAME,
-        value: accessToken,
+        value: cookieValue,
         httpOnly: true,
         sameSite: "lax",
         secure: process.env.NODE_ENV === "production",

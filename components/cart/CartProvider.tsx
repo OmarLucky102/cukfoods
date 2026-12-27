@@ -29,6 +29,7 @@ type CartContextValue = {
   addItem: (id: ProductId) => void;
   setQuantity: (id: ProductId, quantity: number) => void;
   removeItem: (id: ProductId) => void;
+  clearCart: () => void;
   openCart: () => void;
   closeCart: () => void;
 };
@@ -132,6 +133,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     updateCart((current) => current.filter((item) => item.id !== id));
   }, []);
 
+  const clearCart = useCallback(() => {
+    updateCart(() => []);
+  }, []);
+
   const openCart = useCallback(() => setIsOpen(true), []);
   const closeCart = useCallback(() => setIsOpen(false), []);
 
@@ -150,6 +155,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       addItem,
       setQuantity,
       removeItem,
+      clearCart,
       openCart,
       closeCart,
     };
@@ -159,6 +165,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     addItem,
     setQuantity,
     removeItem,
+    clearCart,
     openCart,
     closeCart,
   ]);
