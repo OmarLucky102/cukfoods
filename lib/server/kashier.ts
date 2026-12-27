@@ -366,8 +366,8 @@ export async function createKashierPaymentSession(
     display: input.locale,
     allowedMethods: "card,wallet",
     defaultMethod: "card",
-    merchantRedirect: encodeURIComponent(returnUrl),
-    failureRedirect: true,
+    merchantRedirect: returnUrl,
+    failureRedirect: false,
     description: "CUK! order payment",
     customer: {
       email: input.customer.email ?? "no-reply@cuk.eg",
