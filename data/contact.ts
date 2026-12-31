@@ -14,9 +14,9 @@ type SocialLink = {
 
 // Single source for the contact details shown in the footer and contact page.
 export const contact = {
-  // Placeholder: replace both values with the real CUK! number before launch.
+  // Placeholder phone: replace both values with the real number before launch.
   phone: { label: "0100 000 0000", href: "tel:01000000000" },
-  email: { label: "hello@cuk.eg", href: "mailto:hello@cuk.eg" },
+  email: { label: "support@cukfoods.com", href: "mailto:support@cukfoods.com" },
 };
 
 export const socialLinks: SocialLink[] = [

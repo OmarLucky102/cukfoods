@@ -712,11 +712,6 @@
           "answer": "The delivery fee is not part of your order invoice, which covers the products only. The fee is set by area and you pay it at delivery. If you are not sure about your area, message us on WhatsApp before you order."
         },
         {
-          "id": "minimum",
-          "question": "Is there a minimum order?",
-          "answer": "The minimum order is EGP 250."
-        },
-        {
           "id": "ordering",
           "question": "How do I order?",
           "answer": "From the store on this site: add the products to your cart, fill in your details and send the order. You can also order on WhatsApp or by phone using the number in the footer, and we take it the same way."
@@ -838,7 +833,7 @@
         {
           "title": "Ordering",
           "paragraphs": [
-            "When you send an order, check that your name, mobile number and address are correct, because we rely on them to confirm and deliver it. The minimum order is EGP 250, and we confirm the order and delivery time before it goes out."
+            "When you send an order, check that your name, mobile number and address are correct, because we rely on them to confirm and deliver it. We confirm the order and delivery time before it goes out."
           ],
           "items": []
         },
