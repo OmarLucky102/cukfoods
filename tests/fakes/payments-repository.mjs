@@ -92,6 +92,7 @@ export function __resetPayments() {
 export function __seedOrder({
   orderId = randomUUID(),
   status = "pending_payment",
+  paymentMethod = "online",
   totalMinor = 24500,
   expiresAt = null,
   locale = "en",
@@ -126,6 +127,7 @@ export function __seedOrder({
     apartment: null,
     items,
     status,
+    paymentMethod,
     totalMinor,
     currency: "EGP",
     expiresAt,
@@ -252,7 +254,7 @@ export async function allocatePaymentAttempt(orderIdInput, providerInput) {
     throw new PaymentRepositoryError("ORDER_EXPIRED", "Order has expired");
   }
 
-  if (order.status !== "pending_payment") {
+  if (order.status !== "pending_payment" || order.paymentMethod !== "online") {
     throw new PaymentRepositoryError(
       "ORDER_NOT_PAYABLE",
       "Order is not awaiting payment"
@@ -710,6 +712,7 @@ export async function getOrderPaymentView(orderIdInput) {
     orderStatus: order.status,
     totalMinor: order.totalMinor,
     currency: order.currency,
+    paymentMethod: order.paymentMethod,
     paymentPhase,
   };
 }

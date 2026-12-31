@@ -10,11 +10,13 @@ import {
   type FormEvent,
 } from "react";
 import { useCart } from "@/components/cart/CartProvider";
+import PaymentMethodField from "@/components/checkout/PaymentMethodField";
 import Icon from "@/components/ui/Icon";
 import { getProduct } from "@/data/products";
 import { format } from "@/lib/format";
 import type { Dictionary } from "@/lib/i18n";
 import { localizedHref, type Locale } from "@/lib/locale";
+import type { PaymentMethod } from "@/lib/payment-method";
 
 type CheckoutFormProps = {
   lang: Locale;
@@ -140,6 +142,7 @@ function mapApiError(
       return labels.errors.addressLine1Required;
     case "Address is too long":
       return labels.errors.addressLine1TooLong;
+    case "Choose a payment method":
     case "Invalid order payload":
     case "Invalid order total":
     case "Invalid item total":
@@ -166,6 +169,8 @@ export default function CheckoutForm({
     city: "",
     addressLine1: "",
   });
+  const [paymentMethod, setPaymentMethod] =
+    useState<PaymentMethod>("cash_on_delivery");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -226,6 +231,7 @@ export default function CheckoutForm({
         addressLine1: values.addressLine1.trim(),
       },
       locale: lang,
+      paymentMethod,
       items: items.map((item) => ({
         id: item.id,
         quantity: item.quantity,
@@ -597,6 +603,12 @@ export default function CheckoutForm({
               </div>
             </div>
           </section>
+
+          <PaymentMethodField
+            labels={labels.paymentMethod}
+            value={paymentMethod}
+            onChange={setPaymentMethod}
+          />
 
           {submitError && (
             <p

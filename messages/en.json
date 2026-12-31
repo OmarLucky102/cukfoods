@@ -103,6 +103,19 @@
       "quantity": "Qty {quantity}",
       "total": "Total"
     },
+    "paymentMethod": {
+      "title": "Payment method",
+      "options": {
+        "cash_on_delivery": {
+          "label": "Cash on delivery",
+          "description": "Pay the driver in cash when your order arrives."
+        },
+        "online": {
+          "label": "Pay online",
+          "description": "Pay for your products now by card or mobile wallet."
+        }
+      }
+    },
     "submit": "Place order",
     "submitting": "Placing order…",
     "afterOrder": {
@@ -112,6 +125,11 @@
       "totalLabel": "Total",
       "paymentStatusLabel": "Payment status",
       "continueShopping": "Continue shopping",
+      "cash": {
+        "intro": "We have received your order. Keep the order number to follow it.",
+        "title": "Cash on delivery",
+        "description": "Pay the driver when your order arrives: the total below plus the delivery fee for your area."
+      },
       "states": {
         "not_started": {
           "title": "Payment not started",
@@ -720,7 +738,7 @@
         {
           "id": "payment",
           "question": "How do I pay?",
-          "answer": "You pay cash at delivery: the order plus the delivery fee for your area. Card payment on the site is not live yet, and we will say so here once it is."
+          "answer": "Choose at checkout: cash when your order arrives, or online by card or mobile wallet. The delivery fee for your area is paid on delivery either way."
         },
         {
           "id": "tracking",
@@ -799,7 +817,7 @@
         {
           "title": "Refund timing",
           "paragraphs": [
-            "Once we have confirmed the problem, we refund within 3 working days for cash payments, and within 5 to 7 working days for card payments once card payment is live. We message you on WhatsApp as soon as the transfer is made."
+            "Once we have confirmed the problem, we refund within 3 working days for cash payments, and within 5 to 7 working days for card payments. We message you on WhatsApp as soon as the transfer is made."
           ],
           "items": []
         },
@@ -974,6 +992,7 @@
   "paymentMethod": "Payment Method",
   "paid": "Paid",
   "pending": "Pending Payment",
+  "cash_on_delivery": "Cash on Delivery",
   "failed": "Payment Failed",
   "refunded": "Refunded",
   "new": "New",

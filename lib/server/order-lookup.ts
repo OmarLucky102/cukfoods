@@ -2,11 +2,13 @@ import "server-only";
 
 import type { RowDataPacket } from "mysql2/promise";
 
+import type { PaymentMethod } from "@/lib/payment-method";
 import { getDbPool } from "@/lib/server/db";
 
 export type OrderLookupPaymentStatus =
   | "paid"
   | "pending"
+  | "cash_on_delivery"
   | "failed"
   | "refunded";
 
@@ -23,6 +25,7 @@ type OrderRow = RowDataPacket & {
   id: string;
   order_number: string;
   status: string;
+  payment_method: PaymentMethod;
   fulfillment_status: string;
   total_minor: number;
   created_at: Date;
@@ -37,11 +40,13 @@ type ItemRow = RowDataPacket & {
 
 function toPaymentStatus(
   orderStatus: string,
+  paymentMethod: PaymentMethod,
   paymentStatus: string | null
 ): OrderLookupPaymentStatus {
   // The order status is authoritative.
   if (orderStatus === "paid") return "paid";
   if (orderStatus === "refunded") return "refunded";
+  if (paymentMethod === "cash_on_delivery") return "cash_on_delivery";
 
   if (
     paymentStatus === "failed" ||
@@ -69,6 +74,7 @@ export async function findOrderForCustomer(
        o.id,
        o.order_number,
        o.status,
+       o.payment_method,
        o.fulfillment_status,
        o.total_minor,
        o.created_at,
@@ -103,7 +109,11 @@ export async function findOrderForCustomer(
     orderNumber: order.order_number,
     createdAt: order.created_at.toISOString(),
     totalMinor: Number(order.total_minor),
-    paymentStatus: toPaymentStatus(order.status, order.payment_status),
+    paymentStatus: toPaymentStatus(
+      order.status,
+      order.payment_method,
+      order.payment_status
+    ),
     fulfillmentStatus: order.fulfillment_status,
     items: items.map((item) => ({
       name: item.product_name,

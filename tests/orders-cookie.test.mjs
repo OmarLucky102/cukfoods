@@ -51,6 +51,7 @@ function orderPayload() {
       addressLine1: "1 Test Street",
     },
     locale: "en",
+    paymentMethod: "online",
     items: [{ id: "chicken-pane", quantity: 1 }],
   };
 }
@@ -296,6 +297,7 @@ test("confirmation and return status refresh is read-only, stable, and ignores r
     "currency",
     "orderNumber",
     "orderStatus",
+    "paymentMethod",
     "paymentPhase",
     "totalMinor",
   ]);
@@ -327,6 +329,7 @@ test("return locator reads only orderId and trusted status parsing ignores extra
     orderStatus: "paid",
     totalMinor: 24500,
     currency: "EGP",
+    paymentMethod: "online",
     paymentPhase: "confirmed",
     success: true,
     hmac: "ignored",
@@ -336,6 +339,7 @@ test("return locator reads only orderId and trusted status parsing ignores extra
     orderStatus: "paid",
     totalMinor: 24500,
     currency: "EGP",
+    paymentMethod: "online",
     paymentPhase: "confirmed",
   });
   assert.equal(
@@ -344,6 +348,7 @@ test("return locator reads only orderId and trusted status parsing ignores extra
       orderStatus: "paid",
       totalMinor: 24500,
       currency: "EGP",
+      paymentMethod: "online",
       paymentPhase: "unverified",
     }),
     null

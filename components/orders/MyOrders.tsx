@@ -4,7 +4,12 @@ import { useId, useState, type FormEvent } from "react";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/locale";
 
-type PaymentStatus = "paid" | "pending" | "failed" | "refunded";
+type PaymentStatus =
+  | "paid"
+  | "pending"
+  | "cash_on_delivery"
+  | "failed"
+  | "refunded";
 
 type Order = {
   orderNumber: string;
@@ -23,6 +28,7 @@ type MyOrdersProps = {
 const paymentStyles: Record<PaymentStatus, string> = {
   paid: "bg-cuk-blue/10 text-cuk-blue",
   pending: "bg-cuk-orange/15 text-cuk-navy",
+  cash_on_delivery: "bg-cuk-navy/10 text-cuk-navy",
   failed: "bg-cuk-red/10 text-cuk-red",
   refunded: "bg-cuk-navy/10 text-cuk-navy",
 };

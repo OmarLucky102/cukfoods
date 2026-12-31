@@ -313,11 +313,16 @@ export default function OrderConfirmation({
   }
 
   const status = state.status;
-  const paymentState = labels.afterOrder.states[status.paymentPhase];
+  const isCash =
+    status.paymentMethod === "cash_on_delivery" &&
+    status.orderStatus === "pending_payment";
+  const paymentState = isCash
+    ? labels.afterOrder.cash
+    : labels.afterOrder.states[status.paymentPhase];
   const isConfirmed = status.paymentPhase === "confirmed";
   const isFailed = status.paymentPhase === "failed";
   const isPending = status.paymentPhase === "pending";
-  const statusIcon = isConfirmed ? "check" : isFailed ? "close" : "clock";
+  const statusIcon = isConfirmed || isCash ? "check" : isFailed ? "close" : "clock";
   const paymentActionLabel = isFailed
     ? labels.payment.retryPayment
     : isPending
@@ -334,7 +339,9 @@ export default function OrderConfirmation({
           {labels.afterOrder.title}
         </h1>
         <p className="mt-3 text-sm leading-7 text-cuk-navy/65">
-          {labels.afterOrder.description}
+          {isCash
+            ? labels.afterOrder.cash.intro
+            : labels.afterOrder.description}
         </p>
 
         <div
@@ -346,7 +353,9 @@ export default function OrderConfirmation({
           }`}
         >
           <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-cuk-navy/50">
-            {labels.afterOrder.paymentStatusLabel}
+            {isCash
+              ? labels.paymentMethod.title
+              : labels.afterOrder.paymentStatusLabel}
           </p>
           <p
             className={`mt-2 text-lg font-black ${
@@ -401,7 +410,7 @@ export default function OrderConfirmation({
         </dl>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          {!isConfirmed && (
+          {!isConfirmed && status.paymentMethod === "online" && (
             <button
               type="button"
               onClick={handleStartPayment}

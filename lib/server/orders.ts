@@ -114,6 +114,7 @@ export async function createOrder(
           order_number,
           idempotency_key,
           status,
+          payment_method,
           customer_name,
           phone_e164,
           email,
@@ -134,13 +135,14 @@ export async function createOrder(
           total_minor,
           currency
         ) VALUES (
-          ?, ?, ?, 'pending_payment', ?, ?, ?, ?, 'EG', ?, ?, ?, ?, ?, ?, ?, ?, ?,
+          ?, ?, ?, 'pending_payment', ?, ?, ?, ?, ?, 'EG', ?, ?, ?, ?, ?, ?, ?, ?, ?,
           ?, 0, 0, ?, 'EGP'
         )`,
         [
           orderId,
           orderNumber,
           idempotencyKey,
+          input.paymentMethod,
           input.customer.name,
           input.customer.phoneE164,
           input.customer.email,

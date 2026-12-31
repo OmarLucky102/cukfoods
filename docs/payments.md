@@ -480,6 +480,16 @@ payment, and `error_message IS NULL`.
    `{"received":true,"outcome":"duplicate"}` (or an ignored outcome for an
    already-successful payment) and leave the paid order unchanged.
 
+## Cash on delivery
+
+The customer picks `cash_on_delivery` or `online` at checkout and the choice is
+stored in `orders.payment_method` (migration 004). A cash order keeps the status
+`pending_payment` until the money is collected, and it cannot start an online
+payment, so nobody pays twice.
+
+List cash orders with `WHERE payment_method = 'cash_on_delivery'`. An unpaid
+`online` order must not be shipped.
+
 ## Kashier
 
 Set `PAYMENT_PROVIDER=kashier` to send new payments to Kashier.

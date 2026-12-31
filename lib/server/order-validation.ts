@@ -3,6 +3,7 @@ import "server-only";
 
 import { products, type ProductId } from "@/data/products";
 import { hasLocale, type Locale } from "@/lib/locale";
+import { isPaymentMethod, type PaymentMethod } from "@/lib/payment-method";
 
 const MAX_QUANTITY = 99;
 const MAX_INT_UNSIGNED = 4_294_967_295;
@@ -152,6 +153,7 @@ export type ValidatedCreateOrder = {
   customer: ValidatedCustomer;
   address: ValidatedAddress;
   locale: Locale;
+  paymentMethod: PaymentMethod;
   order: ValidatedOrder;
   idempotencyKey: string | null;
 };
@@ -294,6 +296,12 @@ export function validateCreateOrderRequest(
     throw new OrderValidationError("Locale must be either 'ar' or 'en'");
   }
 
+  const paymentMethod = input.paymentMethod;
+
+  if (!isPaymentMethod(paymentMethod)) {
+    throw new OrderValidationError("Choose a payment method");
+  }
+
   const name = readRequiredString(
     customerInput,
     "name",
@@ -359,6 +367,7 @@ export function validateCreateOrderRequest(
     },
     address,
     locale,
+    paymentMethod,
     order: validateOrder(input),
     idempotencyKey: readIdempotencyKey(
       input.idempotencyKey,
