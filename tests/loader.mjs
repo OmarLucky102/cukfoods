@@ -31,6 +31,18 @@ const fixedAliases = new Map([
       path.join(root, "tests/fakes/orders-repository.mjs")
     ).href,
   ],
+  [
+    "@/lib/server/order-lookup",
+    pathToFileURL(
+      path.join(root, "tests/fakes/order-lookup-repository.mjs")
+    ).href,
+  ],
+  [
+    "@/lib/server/newsletter",
+    pathToFileURL(
+      path.join(root, "tests/fakes/newsletter-repository.mjs")
+    ).href,
+  ],
 ]);
 
 function resolveLocalFile(basePath) {

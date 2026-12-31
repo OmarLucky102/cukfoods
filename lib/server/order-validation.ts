@@ -228,7 +228,7 @@ function readOptionalString(
   return trimmed;
 }
 
-function normalizeEgyptianPhone(value: unknown): string {
+export function normalizeEgyptianPhone(value: unknown): string {
   if (typeof value !== "string") {
     throw new OrderValidationError("Phone number is required");
   }
