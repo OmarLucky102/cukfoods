@@ -10,6 +10,7 @@ import AboutStory from "@/components/about/AboutStory";
 import AboutValues from "@/components/about/AboutValues";
 import { getDictionary } from "@/lib/i18n";
 import { hasLocale } from "@/lib/locale";
+import { buildPageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -19,10 +20,11 @@ export async function generateMetadata({
 
   const dict = getDictionary(lang);
 
-  return {
+  return buildPageMetadata(lang, {
     title: `${dict.pages.about.title} | CUK!`,
     description: dict.pages.about.description,
-  };
+    path: "/about",
+  });
 }
 
 export default async function AboutPage({

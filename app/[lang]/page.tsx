@@ -29,7 +29,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <Benefits dict={dict.home.benefits} />
       <FoodStory lang={lang} dict={dict.home.story} />
       <WhereToBuy lang={lang} dict={dict.home.whereToBuy} />
-      <Newsletter dict={dict.home.newsletter} />
+      <Newsletter lang={lang} dict={dict.home.newsletter} />
     </>
   );
 }

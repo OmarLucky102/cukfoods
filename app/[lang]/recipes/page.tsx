@@ -7,6 +7,7 @@ import RecipesHero from "@/components/recipes/RecipesHero";
 import RecipeTipsBanner from "@/components/recipes/RecipeTipsBanner";
 import { getDictionary } from "@/lib/i18n";
 import { hasLocale } from "@/lib/locale";
+import { buildPageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -16,10 +17,11 @@ export async function generateMetadata({
 
   const dict = getDictionary(lang);
 
-  return {
+  return buildPageMetadata(lang, {
     title: `${dict.pages.recipes.title} | CUK!`,
     description: dict.pages.recipes.description,
-  };
+    path: "/recipes",
+  });
 }
 
 export default async function RecipesPage({
@@ -40,7 +42,7 @@ export default async function RecipesPage({
       <RecipeLibrary lang={lang} labels={dict.pages.recipes} />
       <RecipeTipsBanner dict={dict.pages.recipes.tips} />
       <RecipeIdeas dict={dict.pages.recipes.ideas} />
-      <Newsletter dict={dict.home.newsletter} />
+      <Newsletter lang={lang} dict={dict.home.newsletter} />
     </>
   );
 }

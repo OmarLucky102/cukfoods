@@ -8,6 +8,7 @@ import CartDrawer from "@/components/cart/CartDrawer";
 import { CartProvider } from "@/components/cart/CartProvider";
 import { getDictionary } from "@/lib/i18n";
 import { getDirection, hasLocale, locales } from "@/lib/locale";
+import { buildPageMetadata } from "@/lib/metadata";
 import { nohemi, alexandria, rakkas } from "../fonts";
 
 export function generateStaticParams() {
@@ -23,9 +24,17 @@ export async function generateMetadata({
   if (!hasLocale(lang)) notFound();
 
   const dict = getDictionary(lang);
+  const appBaseUrl = process.env.APP_BASE_URL?.trim();
+
   return {
-    title: dict.meta.title,
-    description: dict.meta.description,
+    // Share previews need absolute image URLs. When unset, Next.js falls back
+    // to the hosting platform's own URL.
+    ...(appBaseUrl && { metadataBase: new URL(appBaseUrl) }),
+    ...buildPageMetadata(lang, {
+      title: dict.meta.title,
+      description: dict.meta.description,
+      path: "/",
+    }),
   };
 }
 
@@ -46,7 +55,7 @@ export default async function RootLayout({
     >
       <body>
         <CartProvider>
-          <AnnouncementBar text={dict.announcement} />
+          <AnnouncementBar dict={dict.announcement} />
           <Navbar lang={lang} dict={dict.nav} />
           <main>{children}</main>
           <Footer lang={lang} dict={dict.footer} />

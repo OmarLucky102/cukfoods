@@ -6,6 +6,7 @@ import StoreCatalog from "@/components/store/StoreCatalog";
 import StoreHero from "@/components/store/StoreHero";
 import { getDictionary } from "@/lib/i18n";
 import { hasLocale } from "@/lib/locale";
+import { buildPageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -15,10 +16,11 @@ export async function generateMetadata({
 
   const dict = getDictionary(lang);
 
-  return {
+  return buildPageMetadata(lang, {
     title: `${dict.pages.store.title} | CUK!`,
     description: dict.pages.store.description,
-  };
+    path: "/store",
+  });
 }
 
 export default async function StorePage({
