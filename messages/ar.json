@@ -178,10 +178,13 @@
     "socialTitle": "تابعنا",
     "country": "مصر",
     "shopLinks": [
-      { "label": "بانيه", "href": "/store" },
-      { "label": "استربس", "href": "/store" },
-      { "label": "بانيه حار", "href": "/store" },
-      { "label": "استربس حار", "href": "/store" }
+      { "label": "بانيه", "href": "/store/chicken-pane" },
+      { "label": "بانيه حار", "href": "/store/spicy-pane" },
+      { "label": "استربس", "href": "/store/chicken-strips" },
+      { "label": "استربس حار", "href": "/store/spicy-strips" },
+      { "label": "أجنحة", "href": "/store/chicken-wings" },
+      { "label": "أجنحة حارة", "href": "/store/spicy-wings" },
+      { "label": "شيش طاووق", "href": "/store/chicken-shish" }
     ],
     "companyLinks": [
       { "label": "قصتنا", "href": "/about" },

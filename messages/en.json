@@ -178,10 +178,13 @@
     "socialTitle": "Follow us",
     "country": "Egypt",
     "shopLinks": [
-      { "label": "Pane", "href": "/store" },
-      { "label": "Strips", "href": "/store" },
-      { "label": "Spicy pane", "href": "/store" },
-      { "label": "Spicy strips", "href": "/store" }
+      { "label": "Pane", "href": "/store/chicken-pane" },
+      { "label": "Spicy pane", "href": "/store/spicy-pane" },
+      { "label": "Strips", "href": "/store/chicken-strips" },
+      { "label": "Spicy strips", "href": "/store/spicy-strips" },
+      { "label": "Wings", "href": "/store/chicken-wings" },
+      { "label": "Spicy wings", "href": "/store/spicy-wings" },
+      { "label": "Shish tawook", "href": "/store/chicken-shish" }
     ],
     "companyLinks": [
       { "label": "Our story", "href": "/about" },
