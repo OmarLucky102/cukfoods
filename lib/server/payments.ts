@@ -3,7 +3,6 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import type { PoolConnection, RowDataPacket } from "mysql2/promise";
 
-import type { PaymentMethod } from "@/lib/payment-method";
 import { getDbPool } from "@/lib/server/db";
 import {
   getActivePaymentProvider,
@@ -64,7 +63,6 @@ type PaymentRow = RowDataPacket & {
 type OrderLockRow = RowDataPacket & {
   id: string;
   status: OrderStatus;
-  payment_method: PaymentMethod;
   total_minor: number;
   currency: "EGP";
   is_expired: number;
@@ -131,7 +129,6 @@ export type OrderPaymentView = {
   orderStatus: OrderStatus;
   totalMinor: number;
   currency: "EGP";
-  paymentMethod: PaymentMethod;
   paymentPhase: PaymentPhase;
 };
 
@@ -239,7 +236,6 @@ async function lockOrder(
     `SELECT
        id,
        status,
-       payment_method,
        total_minor,
        currency,
        (expires_at IS NOT NULL AND expires_at <= UTC_TIMESTAMP(3)) AS is_expired
@@ -331,15 +327,10 @@ export async function allocatePaymentAttempt(
       throw new PaymentRepositoryError("ORDER_EXPIRED", "Order has expired");
     }
 
-    // A cash order is collected by the driver, so paying it online as well
-    // would charge the customer twice.
-    if (
-      order.status !== "pending_payment" ||
-      order.payment_method !== "online"
-    ) {
+    if (order.status !== "pending_payment") {
       throw new PaymentRepositoryError(
         "ORDER_NOT_PAYABLE",
-        "Order is not awaiting online payment"
+        "Order is not awaiting payment"
       );
     }
 
@@ -1704,12 +1695,11 @@ export async function getOrderPaymentView(
     (RowDataPacket & {
       order_number: string;
       status: OrderStatus;
-      payment_method: PaymentMethod;
       total_minor: number;
       currency: "EGP";
     })[]
   >(
-    `SELECT order_number, status, payment_method, total_minor, currency
+    `SELECT order_number, status, total_minor, currency
      FROM orders
      WHERE id = ?
      LIMIT 1`,
@@ -1757,7 +1747,6 @@ export async function getOrderPaymentView(
     orderStatus: order.status,
     totalMinor: Number(order.total_minor),
     currency: order.currency,
-    paymentMethod: order.payment_method,
     paymentPhase,
   };
 }

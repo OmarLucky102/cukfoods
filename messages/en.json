@@ -101,20 +101,10 @@
     },
     "summary": {
       "quantity": "Qty {quantity}",
-      "total": "Total"
-    },
-    "paymentMethod": {
-      "title": "Payment method",
-      "options": {
-        "cash_on_delivery": {
-          "label": "Cash on delivery",
-          "description": "Pay the driver in cash when your order arrives."
-        },
-        "online": {
-          "label": "Pay online",
-          "description": "Pay for your products now by card or mobile wallet."
-        }
-      }
+      "total": "Total",
+      "deliveryFee": "Delivery fee",
+      "deliveryFeeValue": "Paid on arrival",
+      "deliveryFeeNote": "The total covers the products and is paid online. The delivery fee depends on your area and you pay it to the driver when your order arrives."
     },
     "submit": "Place order",
     "submitting": "Placing order…",
@@ -125,15 +115,11 @@
       "totalLabel": "Total",
       "paymentStatusLabel": "Payment status",
       "continueShopping": "Continue shopping",
-      "cash": {
-        "intro": "We have received your order. Keep the order number to follow it.",
-        "title": "Cash on delivery",
-        "description": "Pay the driver when your order arrives: the total below plus the delivery fee for your area."
-      },
+      "deliveryFeeNote": "The delivery fee for your area is not included. You pay it to the driver when your order arrives.",
       "states": {
         "not_started": {
           "title": "Payment not started",
-          "description": "Your order is saved and no payment has been started yet."
+          "description": "Your order is saved. Pay online so we can start preparing it."
         },
         "pending": {
           "title": "Payment pending",
@@ -210,7 +196,7 @@
       { "label": "Terms & conditions", "href": "/terms" },
       { "label": "Privacy policy", "href": "/privacy" }
     ],
-    "payments": ["INSTAPAY", "CASH", "MASTERCARD", "VISA"],
+    "payments": ["INSTAPAY", "MASTERCARD", "VISA"],
     "rights": "© 2026 CUK! All rights reserved."
   },
   "home": {
@@ -738,7 +724,7 @@
         {
           "id": "payment",
           "question": "How do I pay?",
-          "answer": "Choose at checkout: cash when your order arrives, or online by card or mobile wallet. The delivery fee for your area is paid on delivery either way."
+          "answer": "You pay for the products online by card or mobile wallet when you order. We do not offer cash on delivery for products. Only the delivery fee for your area is paid to the driver when your order arrives."
         },
         {
           "id": "tracking",
@@ -817,7 +803,7 @@
         {
           "title": "Refund timing",
           "paragraphs": [
-            "Once we have confirmed the problem, we refund within 3 working days for cash payments, and within 5 to 7 working days for card payments. We message you on WhatsApp as soon as the transfer is made."
+            "Once we have confirmed the problem, we refund within 5 to 7 working days. We message you on WhatsApp as soon as the transfer is made."
           ],
           "items": []
         },
@@ -859,7 +845,7 @@
         {
           "title": "Prices and payment",
           "paragraphs": [
-            "Prices are in Egyptian pounds and cover the products only. The delivery fee is set by area and paid at delivery. Available payment methods are listed on the FAQ page."
+            "Prices are in Egyptian pounds and cover the products only, which are paid for online when you order. The delivery fee is set by area and paid to the driver when the order arrives."
           ],
           "items": []
         },
@@ -992,7 +978,6 @@
   "paymentMethod": "Payment Method",
   "paid": "Paid",
   "pending": "Pending Payment",
-  "cash_on_delivery": "Cash on Delivery",
   "failed": "Payment Failed",
   "refunded": "Refunded",
   "new": "New",

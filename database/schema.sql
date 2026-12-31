@@ -29,7 +29,6 @@ CREATE TABLE IF NOT EXISTS orders (
     'delivered',
     'cancelled'
   ) NOT NULL DEFAULT 'new',
-  payment_method ENUM('online', 'cash_on_delivery') NOT NULL DEFAULT 'online',
   customer_name VARCHAR(160) NOT NULL,
   phone_e164 VARCHAR(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
   email VARCHAR(254) NULL,

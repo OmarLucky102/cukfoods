@@ -1,5 +1,3 @@
-import { isPaymentMethod, type PaymentMethod } from "@/lib/payment-method";
-
 const PAYMENT_PHASES = [
   "not_started",
   "pending",
@@ -24,7 +22,6 @@ export type TrustedPaymentStatus = {
   orderStatus: TrustedOrderStatus;
   totalMinor: number;
   currency: "EGP";
-  paymentMethod: PaymentMethod;
   paymentPhase: CheckoutPaymentPhase;
 };
 
@@ -79,7 +76,6 @@ export function parseTrustedPaymentStatus(
     !Number.isInteger(value.totalMinor) ||
     value.totalMinor < 1 ||
     value.currency !== "EGP" ||
-    !isPaymentMethod(value.paymentMethod) ||
     !isPaymentPhase(value.paymentPhase)
   ) {
     return null;
@@ -90,7 +86,6 @@ export function parseTrustedPaymentStatus(
     orderStatus: value.orderStatus,
     totalMinor: value.totalMinor,
     currency: value.currency,
-    paymentMethod: value.paymentMethod,
     paymentPhase: value.paymentPhase,
   };
 }
