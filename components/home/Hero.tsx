@@ -46,7 +46,7 @@ export default function Hero({ lang, dict }: HeroProps) {
           <Button href={localizedHref(lang, "/store")} variant="orange">
             {dict.primaryCta}
           </Button>
-          <Button href={localizedHref(lang, "/recipes")} variant="secondary">
+          <Button href={localizedHref(lang, "/store")} variant="secondary">
             {dict.secondaryCta}
           </Button>
         </div>

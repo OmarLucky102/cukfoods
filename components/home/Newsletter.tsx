@@ -1,32 +1,52 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
+import { isValidEmail } from "@/lib/email";
 import type { Dictionary } from "@/lib/i18n";
+import type { Locale } from "@/lib/locale";
 
 type NewsletterProps = {
+  lang: Locale;
   dict: Dictionary["home"]["newsletter"];
 };
 
-type FormStatus = "idle" | "error" | "success";
+type FormStatus = "idle" | "submitting" | "invalid" | "failed" | "success";
 
-export default function Newsletter({ dict }: NewsletterProps) {
+export default function Newsletter({ lang, dict }: NewsletterProps) {
   const inputId = useId();
   const [status, setStatus] = useState<FormStatus>("idle");
+  const submitting = status === "submitting";
+  const isError = status === "invalid" || status === "failed";
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    const data = new FormData(form);
-    const email = String(data.get("email") ?? "").trim();
-    const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const email = String(new FormData(form).get("email") ?? "").trim();
 
-    if (!isValid) {
-      setStatus("error");
+    if (!isValidEmail(email)) {
+      setStatus("invalid");
       return;
     }
 
-    setStatus("success");
-    form.reset();
+    setStatus("submitting");
+
+    try {
+      const response = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, locale: lang }),
+      });
+
+      if (!response.ok) {
+        setStatus("failed");
+        return;
+      }
+
+      setStatus("success");
+      form.reset();
+    } catch {
+      setStatus("failed");
+    }
   }
 
   return (
@@ -56,24 +76,26 @@ export default function Newsletter({ dict }: NewsletterProps) {
               type="email"
               autoComplete="email"
               placeholder={dict.placeholder}
-              aria-invalid={status === "error"}
+              aria-invalid={status === "invalid"}
               className="h-14 min-w-0 flex-1 rounded-full bg-cuk-cream px-6 text-sm text-cuk-navy outline-none ring-white/70 transition placeholder:text-cuk-navy/45 focus:ring-2"
             />
             <button
               type="submit"
-              className="h-14 shrink-0 rounded-full bg-cuk-navy px-8 text-sm font-bold text-white transition hover:bg-cuk-blue"
+              disabled={submitting}
+              className="h-14 shrink-0 rounded-full bg-cuk-navy px-8 text-sm font-bold text-white transition hover:bg-cuk-blue disabled:opacity-60"
             >
-              {dict.submit}
+              {submitting ? dict.submitting : dict.submit}
             </button>
           </form>
           <p
             aria-live="polite"
             className={`mt-3 min-h-5 ps-5 text-xs ${
-              status === "error" ? "text-[#FFE08A]" : "text-white/85"
+              isError ? "text-[#FFE08A]" : "text-white/85"
             }`}
           >
             {status === "success" && dict.success}
-            {status === "error" && dict.error}
+            {status === "invalid" && dict.invalid}
+            {status === "failed" && dict.failed}
           </p>
         </div>
       </div>

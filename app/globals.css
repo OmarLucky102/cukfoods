@@ -63,7 +63,8 @@ h3 {
   font-family: var(--font-nohemi), sans-serif;
 }
 
-button,
+/* Inputs stay at 16px so iOS does not zoom in on focus. Buttons inherit through
+   Tailwind's base layer, which lets text utilities style them. */
 input {
   font: inherit;
 }
@@ -97,14 +98,22 @@ a {
   }
 }
 
+/* The strip holds four copies of its words and moves by exactly one copy, so
+   the loop has no visible end. Extra copies overflow to the left in Arabic and
+   to the right in English, so the direction flips with them. */
 @keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-
   to {
-    transform: translateX(33.333%);
+    transform: translateX(var(--marquee-shift));
   }
+}
+
+.marquee-track {
+  --marquee-shift: calc(-100% / 4);
+  animation: marquee 25s linear infinite;
+}
+
+[dir="rtl"] .marquee-track {
+  --marquee-shift: calc(100% / 4);
 }
 
 /* Hero food card flip */

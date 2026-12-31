@@ -37,7 +37,7 @@ export default function Navbar({ lang, dict }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-cuk-navy/10 bg-cuk-cream/95 backdrop-blur">
-      <nav className="container flex h-[78px] items-center justify-between gap-4 md:h-[94px]">
+      <nav className="container flex h-16 items-center justify-between gap-3 md:h-[94px] md:gap-4">
         <Link
           href={localizedHref(lang, "/")}
           className="shrink-0"
@@ -49,7 +49,7 @@ export default function Navbar({ lang, dict }: NavbarProps) {
             width={190}
             height={116}
             priority
-            className="h-12 w-auto md:h-14"
+            className="h-11 w-auto md:h-14"
           />
         </Link>
 
@@ -79,10 +79,10 @@ export default function Navbar({ lang, dict }: NavbarProps) {
             type="button"
             onClick={openCart}
             aria-label={`${dict.cart}: ${totalItems}`}
-            className="relative flex h-10 items-center gap-2 rounded-full border border-cuk-navy/15 bg-white/30 px-3 text-xs font-bold text-cuk-navy transition hover:border-cuk-orange md:h-11 md:px-4"
+            className="relative flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-cuk-navy/15 bg-white/30 px-3 text-xs font-bold text-cuk-navy transition hover:border-cuk-orange md:h-11 md:gap-2 md:px-4"
           >
             <Icon name="cart" className="h-4 w-4" />
-            <span className="hidden md:inline">{dict.cart}</span>
+            <span>{dict.cart}</span>
             <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-cuk-red px-1 text-[10px] font-bold text-white">
               {totalItems}
             </span>
@@ -90,13 +90,13 @@ export default function Navbar({ lang, dict }: NavbarProps) {
 
           <Link
             href={localizedHref(lang, "/store")}
-            className="hidden h-10 items-center rounded-full bg-cuk-orange px-5 text-xs font-bold text-white transition hover:bg-[#d96800] sm:inline-flex md:h-11 md:text-sm"
+            className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-cuk-orange px-5 text-xs font-bold text-white transition hover:bg-[#d96800] sm:inline-flex md:h-11 md:text-sm"
           >
             {dict.orderNow}
           </Link>
           <Link
             href={localizedHref(lang, "/my-orders")}
-            className="inline-flex items-center justify-center rounded-full bg-[#ffffff]  px-5 py-3 text-sm font-bold border-1 "
+            className="hidden h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-cuk-navy/15 px-5 text-sm font-bold text-cuk-navy transition hover:border-cuk-orange hover:text-cuk-orange lg:inline-flex"
           >
             {dict.myOrders}
           </Link>
@@ -107,7 +107,7 @@ export default function Navbar({ lang, dict }: NavbarProps) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             onClick={() => setMobileOpen((open) => !open)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-cuk-navy/15 text-cuk-navy lg:hidden"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-cuk-navy/15 text-cuk-navy lg:hidden"
           >
             <Icon name={mobileOpen ? "close" : "menu"} />
           </button>
@@ -120,7 +120,7 @@ export default function Navbar({ lang, dict }: NavbarProps) {
           className="border-t border-cuk-navy/10 bg-cuk-cream lg:hidden"
         >
           <div className="container flex flex-col py-4">
-            {links.map((link) => (
+            {[...links, { label: dict.myOrders, href: "/my-orders" }].map((link) => (
               <Link
                 key={link.href}
                 href={localizedHref(lang, link.href)}
@@ -139,8 +139,6 @@ export default function Navbar({ lang, dict }: NavbarProps) {
               {dict.orderNow}
             </Link>
           </div>
-
-
         </div>
       )}
     </header>

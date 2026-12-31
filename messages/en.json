@@ -3,7 +3,10 @@
     "title": "CUK! | Simple.. Fresh",
     "description": "Crunch you can hear before you taste it. Discover CUK! frozen products."
   },
-  "announcement": "CUK! products are available in Egypt's leading supermarkets and hypermarkets • SIMPLY.. FRESH",
+  "announcement": {
+    "text": "Coming soon to supermarkets and hypermarkets",
+    "tagline": "SIMPLY.. FRESH"
+  },
   "nav": {
     "home": "Home",
     "store": "Store",
@@ -133,7 +136,7 @@
       "continuePayment": "Continue to payment",
       "retryPayment": "Try payment again",
       "starting": "Preparing payment…",
-      "redirecting": "Redirecting to Paymob…",
+      "redirecting": "Redirecting to the payment page…",
       "checkingStatus": "Checking payment status…",
       "errors": {
         "notConfigured": "Payments are not configured yet. Please try again later.",
@@ -168,8 +171,7 @@
     "shopTitle": "Store",
     "companyTitle": "Company",
     "contactTitle": "Contact",
-    "phone": "0100 000 0000",
-    "emailLabel": "hello@cuk.eg",
+    "socialTitle": "Follow us",
     "country": "Egypt",
     "shopLinks": [
       { "label": "Pane", "href": "/store" },
@@ -181,7 +183,14 @@
       { "label": "Our story", "href": "/about" },
       { "label": "Recipes", "href": "/recipes" },
       { "label": "Where to find us", "href": "/#where-to-buy" },
-      { "label": "FAQs", "href": "/contact" }
+      { "label": "FAQ", "href": "/faq" },
+      { "label": "Contact us", "href": "/contact" }
+    ],
+    "policiesLabel": "Policies",
+    "policyLinks": [
+      { "label": "Returns & exchanges", "href": "/returns" },
+      { "label": "Terms & conditions", "href": "/terms" },
+      { "label": "Privacy policy", "href": "/privacy" }
     ],
     "payments": ["INSTAPAY", "CASH", "MASTERCARD", "VISA"],
     "rights": "© 2026 CUK! All rights reserved."
@@ -234,8 +243,7 @@
       "eyebrow": "Our Products",
       "title": "Pane & Strips",
       "viewAll": "All Products",
-      "currency": "EGP",
-      "note": "* Prices and images here are sample data subject to update."
+      "currency": "EGP"
     },
     "benefits": {
       "eyebrow": "Why CUK!",
@@ -269,12 +277,12 @@
     },
     "whereToBuy": {
       "eyebrow": "Where to find us",
-      "title": "Available in supermarkets and hypermarkets",
-      "description": "CUK! products reach you easily. Look for us at the nearest store.",
+      "title": "Coming soon to supermarkets and hypermarkets",
+      "description": "CUK! products will be available in supermarket and hypermarket chains soon. Until then, order them from the store.",
       "cta": "View Products",
       "retailers": [
-        { "name": "Supermarket", "label": "Find the nearest branch" },
-        { "name": "Hypermarket", "label": "See where we're available" }
+        { "name": "Supermarket", "label": "Coming soon" },
+        { "name": "Hypermarket", "label": "Coming soon" }
       ]
     },
     "newsletter": {
@@ -283,7 +291,9 @@
       "placeholder": "Email address",
       "submit": "Subscribe",
       "success": "You're in! We'll email you as soon as something new drops.",
-      "error": "Enter a valid email address to continue."
+      "submitting": "Subscribing…",
+      "invalid": "Enter a valid email address to continue.",
+      "failed": "We couldn't save your email right now. Please try again shortly."
     }
   },
   "products": {
@@ -322,7 +332,6 @@
         "many": "{count} products",
         "other": "{count} products"
       },
-      "note": "Prices, weights and product names shown are for illustration.",
       "empty": "No products in this category.",
       "addToCart": "Add {name} to cart",
       "benefits": [
@@ -587,7 +596,7 @@
           "CUK! is an Egyptian brand working on frozen chicken and meat products. We started with a simple idea: a product that tastes fresh, is ready in minutes, and needs no experience or long hours in the kitchen.",
           "We make pane and strips, choose the ingredients, prepare the pack and aim for a crunch on the outside with tenderness inside. That's what earned us a place in so many homes.",
           "Our slogan is “Simple.. Fresh”, and those two words guide every decision: 100% natural ingredients and a commitment to quality and food safety standards.",
-          "Our products are available in Egypt's leading supermarkets and hypermarkets, so you can find us close to home."
+          "You can order our products from the store on this site, and they are coming soon to supermarket and hypermarket chains."
         ]
       },
       "facts": {
@@ -608,7 +617,7 @@
           },
           {
             "title": "Reach",
-            "description": "Available in Egypt's leading supermarkets and hypermarkets."
+            "description": "Coming soon to supermarket and hypermarket chains."
           }
         ]
       },
@@ -651,26 +660,310 @@
       },
       "cta": {
         "title": "Try it today",
-        "description": "Find CUK! products in the freezer aisle of your nearest supermarket or hypermarket, or order from the store.",
+        "description": "Order CUK! products from the store, and look for them soon in supermarkets and hypermarkets.",
         "button": "Order from the store"
       }
     },
     "contact": {
       "title": "Contact Us",
-      "description": "We'd love to hear from you."
+      "eyebrow": "Customer care",
+      "description": "A question about an order, a product or delivery? Reach us whichever way suits you.",
+      "phoneTitle": "Phone",
+      "emailTitle": "Email",
+      "hoursTitle": "Reply hours",
+      "hours": "Every day from 10 am to 6 pm, and after Friday prayers on Fridays.",
+      "socialTitle": "Follow us",
+      "helpTitle": "Your answer may already be here",
+      "helpDescription": "The questions we get most about delivery, payment and storage, all on one page.",
+      "helpCta": "Read the FAQ",
+      "orderCta": "Track your order"
+    },
+    "faq": {
+      "title": "FAQ",
+      "eyebrow": "Help",
+      "description": "The questions people ask most before ordering from CUK. If yours is not here, message us on WhatsApp.",
+      "returnsLink": "Read the return and exchange policy",
+      "contactTitle": "Didn't find your question?",
+      "contactDescription": "We answer every day from 10 am to 6 pm, and after Friday prayers on Fridays.",
+      "contactCta": "Contact us",
+      "items": [
+        {
+          "id": "products",
+          "question": "What do you make?",
+          "answer": "Pane, spicy pane, strips, spicy strips, wings, spicy wings and shish tawook. All seasoned chicken, frozen and ready to cook: the pane, strips and wings are breaded and crispy, and the shish is marinated cubes for the pan or grill. The weight and price are printed on the pack and shown on the product page."
+        },
+        {
+          "id": "areas",
+          "question": "Where do you deliver?",
+          "answer": "Delivery starts in Ismailia and we add governorates one at a time. If you are not sure your area is covered, message us on WhatsApp and we will confirm before you order."
+        },
+        {
+          "id": "delivery-time",
+          "question": "How long does delivery take?",
+          "answer": "Orders that reach us before 4 pm are delivered the same day, and later orders the next day. Delivery hours are 10 am to 6 pm, and after Friday prayers on Fridays. We confirm the time on WhatsApp before the order goes out."
+        },
+        {
+          "id": "delivery-fee",
+          "question": "Is there a delivery fee?",
+          "answer": "The delivery fee is not part of your order invoice, which covers the products only. The fee is set by area and you pay it at delivery. If you are not sure about your area, message us on WhatsApp before you order."
+        },
+        {
+          "id": "minimum",
+          "question": "Is there a minimum order?",
+          "answer": "The minimum order is EGP 250."
+        },
+        {
+          "id": "ordering",
+          "question": "How do I order?",
+          "answer": "From the store on this site: add the products to your cart, fill in your details and send the order. You can also order on WhatsApp or by phone using the number in the footer, and we take it the same way."
+        },
+        {
+          "id": "payment",
+          "question": "How do I pay?",
+          "answer": "You pay cash at delivery: the order plus the delivery fee for your area. Card payment on the site is not live yet, and we will say so here once it is."
+        },
+        {
+          "id": "tracking",
+          "question": "How do I track my order?",
+          "answer": "As soon as you send your order you get a WhatsApp confirmation with your order number and items. When it goes out with the driver you get the delivery time. You can ask about your order at any time on WhatsApp with the order number."
+        },
+        {
+          "id": "storage",
+          "question": "How should I store the products, and how long do they keep?",
+          "answer": "In the freezer at -18 or colder, until the date printed on the pack, which is 12 months from production. Once thawed, keep it in the fridge and cook it the same day, and do not refreeze it."
+        },
+        {
+          "id": "cooking",
+          "question": "Are the products cooked?",
+          "answer": "They are all raw, seasoned and frozen. They cook in the oven or air fryer, and the shish on the grill. Follow the instructions on the pack."
+        },
+        {
+          "id": "returns",
+          "question": "How do I return or exchange something?",
+          "answer": "Everything about returns and exchanges is in the return and exchange policy."
+        },
+        {
+          "id": "reach-us",
+          "question": "How do I reach you?",
+          "answer": "WhatsApp or phone on the number in the footer, or on the CUK email address. We answer every day from 10 am to 6 pm, and after Friday prayers on Fridays."
+        }
+      ]
+    },
+    "returns": {
+      "title": "Return and exchange policy",
+      "eyebrow": "Policies",
+      "description": "We sell frozen food, and food safety comes before anything else. So we accept a return when something is genuinely wrong, and we do not take back a sound frozen product because you changed your mind, since we cannot sell it again. If something is wrong, tell us quickly and we will sort it out.",
+      "sections": [
+        {
+          "title": "When to report",
+          "paragraphs": [
+            "Within 24 hours of delivery. After that we cannot take the product back or compensate it, because we cannot confirm the problem was there before delivery."
+          ],
+          "items": []
+        },
+        {
+          "title": "What we accept",
+          "paragraphs": [],
+          "items": [
+            "The product arrived thawed or warm, or the pack was open or damaged.",
+            "You received the wrong item, or an item was missing from your order.",
+            "The product is past its date, or the date on the pack is unreadable.",
+            "There is a clear fault in the product itself, such as a smell, a taste or a look that is not normal, with a photo or video."
+          ]
+        },
+        {
+          "title": "What we do not accept",
+          "paragraphs": [],
+          "items": [
+            "A change of mind after receiving a sound frozen product.",
+            "A product stored outside the freezer, cooked, or refrozen.",
+            "A report without an order number or proof of delivery.",
+            "A report more than 24 hours after delivery.",
+            "A product bought from a supermarket or hypermarket: returns there follow their policy."
+          ]
+        },
+        {
+          "title": "How to report",
+          "paragraphs": [
+            "Message us on WhatsApp on the number in the footer within 24 hours with your order number, a photo of the pack and its date, and a photo of the product as it arrived. Keep the product in the freezer until we reply, and do not throw it away."
+          ],
+          "items": []
+        },
+        {
+          "title": "Replacement or refund",
+          "paragraphs": [
+            "Replacement comes first: we send you the same product in place of the one that arrived wrong, on the next delivery run. If it is out of stock, we refund you."
+          ],
+          "items": []
+        },
+        {
+          "title": "Refund timing",
+          "paragraphs": [
+            "Once we have confirmed the problem, we refund within 3 working days for cash payments, and within 5 to 7 working days for card payments once card payment is live. We message you on WhatsApp as soon as the transfer is made."
+          ],
+          "items": []
+        },
+        {
+          "title": "Who pays return costs",
+          "paragraphs": [
+            "If the problem is ours, such as a damaged, wrong or missing item, we collect the product from you and cover the return. If the product is not covered by the cases above, there is no return, so there is no return cost either."
+          ],
+          "items": []
+        },
+        {
+          "title": "Cancelling an order",
+          "paragraphs": [
+            "You can cancel free of charge before the order leaves us. Once it has gone out, message us and we will try to stop it; if it arrives, you can refuse it with the driver and pay nothing."
+          ],
+          "items": []
+        },
+        {
+          "title": "Contact",
+          "paragraphs": [
+            "WhatsApp or phone on the number in the footer, or on the CUK email address, every day from 10 am to 6 pm, and after Friday prayers on Fridays."
+          ],
+          "items": []
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms and conditions",
+      "eyebrow": "Policies",
+      "description": "The rules for using the CUK site and ordering through it. By using the site or sending an order, you agree to them.",
+      "sections": [
+        {
+          "title": "Ordering",
+          "paragraphs": [
+            "When you send an order, check that your name, mobile number and address are correct, because we rely on them to confirm and deliver it. The minimum order is EGP 250, and we confirm the order and delivery time before it goes out."
+          ],
+          "items": []
+        },
+        {
+          "title": "Prices and payment",
+          "paragraphs": [
+            "Prices are in Egyptian pounds and cover the products only. The delivery fee is set by area and paid at delivery. Available payment methods are listed on the FAQ page."
+          ],
+          "items": []
+        },
+        {
+          "title": "Delivery",
+          "paragraphs": [
+            "We deliver only within the areas we cover, starting in Ismailia. If your address is outside them, we will contact you."
+          ],
+          "items": []
+        },
+        {
+          "title": "Products and storage",
+          "paragraphs": [
+            "Our products are raw and frozen, and must be fully cooked before eating. Follow the storage and cooking instructions on the pack, and check its ingredients if you have any food allergy."
+          ],
+          "items": []
+        },
+        {
+          "title": "Cancellations and returns",
+          "paragraphs": [
+            "Cancelling, returning or exchanging an order follows the return and exchange policy published on this site."
+          ],
+          "items": []
+        },
+        {
+          "title": "Site content",
+          "paragraphs": [
+            "The CUK! name and logo, and the images and text on this site, belong to the brand and may not be used commercially without our permission."
+          ],
+          "items": []
+        },
+        {
+          "title": "Changes to these terms",
+          "paragraphs": [
+            "We may update these terms when needed. The version published on this page is the one that applies when you send your order."
+          ],
+          "items": []
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "eyebrow": "Policies",
+      "description": "What we collect when you use the CUK site, why we need it, and how to contact us about it.",
+      "sections": [
+        {
+          "title": "What we collect",
+          "paragraphs": [],
+          "items": [
+            "When you order: your name, mobile number, delivery address and notes, your email if you enter it, and what you ordered.",
+            "When you join the newsletter: your email address and the site language you chose."
+          ]
+        },
+        {
+          "title": "How we use it",
+          "paragraphs": [],
+          "items": [
+            "To confirm and deliver your order, and contact you about it.",
+            "To follow up on payments, returns and exchanges.",
+            "To send CUK! news, recipes and offers, if you joined the newsletter."
+          ]
+        },
+        {
+          "title": "Who sees it",
+          "paragraphs": [
+            "We share only what is needed with those who help us fulfil your order, such as the delivery driver and the payment provider. If you pay by card, you enter the card details on the payment provider's page, not on our site."
+          ],
+          "items": []
+        },
+        {
+          "title": "Cookies and storage on your device",
+          "paragraphs": [],
+          "items": [
+            "A cookie that remembers the language you chose.",
+            "A temporary cookie that lets you continue paying for your order from the same browser.",
+            "Your cart contents, kept in your browser until you complete the order or empty it."
+          ]
+        },
+        {
+          "title": "Looking up an order",
+          "paragraphs": [
+            "The My Orders page shows an order only when both the order number and the mobile number it was placed with are entered, so do not share your order number with others."
+          ],
+          "items": []
+        },
+        {
+          "title": "Requests about your data",
+          "paragraphs": [
+            "To correct your data, ask us to delete it or leave the newsletter, write to the email address in the footer."
+          ],
+          "items": []
+        },
+        {
+          "title": "Changes to this policy",
+          "paragraphs": [
+            "We may update this policy when we add new services. The current version is always on this page."
+          ],
+          "items": []
+        }
+      ]
+    },
+    "notFound": {
+      "title": "This page doesn't exist",
+      "description": "The link may have changed or been mistyped. Head back home or browse our products.",
+      "home": "Home",
+      "store": "Browse products"
     }
   },
 
    "myOrders": {
   "title": "My Orders",
-  "subtitle": "Track your previous orders and view their details.",
+  "subtitle": "Enter your order number and the mobile number you ordered with to see your order.",
   "phoneLabel": "Mobile Number",
   "phonePlaceholder": "01xxxxxxxxx",
-  "search": "Find My Orders",
+  "orderNumberLabel": "Order Number",
+  "orderNumberHint": "It is on your order confirmation page and starts with CUK.",
+  "search": "Find Order",
   "searching": "Searching...",
-  "searchError": "Something went wrong while searching for your orders.",
+  "searchError": "Something went wrong while searching for your order. Please try again.",
   "invalidPhone": "Please enter a valid Egyptian mobile number.",
-  "empty": "No orders were found for this number.",
+  "invalidOrderNumber": "Please enter the full order number shown after you ordered.",
+  "empty": "We couldn't find an order with these details. Check the order number and mobile number.",
   "order": "Order",
   "orderDate": "Order Date",
   "total": "Total",

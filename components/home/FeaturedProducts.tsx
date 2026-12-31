@@ -74,8 +74,6 @@ export default function FeaturedProducts({
           );
         })}
       </div>
-
-      <p className="mt-5 text-xs text-[#00175F]/50">{dict.note}</p>
     </section>
   );
 }

@@ -16,6 +16,8 @@ export type IconName =
   | "sparkle"
   | "sliders"
   | "menu"
+  | "phone"
+  | "mail"
   | "chevronDown";
 
 type IconProps = {
@@ -117,6 +119,17 @@ function getIcon(name: IconName): ReactNode {
           <path d="M4 17h5" />
           <path d="M13 17h7" />
           <circle cx="11" cy="17" r="2" />
+        </>
+      );
+    case "phone":
+      return (
+        <path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z" />
+      );
+    case "mail":
+      return (
+        <>
+          <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+          <path d="m4 7 8 6 8-6" />
         </>
       );
     case "chevronDown":

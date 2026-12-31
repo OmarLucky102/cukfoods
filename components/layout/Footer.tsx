@@ -1,13 +1,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaLinkedinIn,
-  FaXTwitter,
-} from "react-icons/fa6";
 
+import { contact, socialLinks } from "@/data/contact";
 import type { Dictionary } from "@/lib/i18n";
 import { localizedHref, type Locale } from "@/lib/locale";
 
@@ -19,29 +14,6 @@ type FooterProps = {
 export default function Footer({ lang, dict }: FooterProps) {
   const linkClass =
     "text-sm text-white/70 transition hover:text-cuk-orange";
-
-  const socialLinks = [
-    {
-      label: "Facebook",
-      href: "https://www.facebook.com/cukfoods.eg/",
-      icon: FaFacebookF,
-    },
-    {
-      label: "X",
-      href: "https://x.com/cukfoodseg",
-      icon: FaXTwitter,
-    },
-    {
-      label: "Instagram",
-      href: "https://www.instagram.com/cukfoods.eg/",
-      icon: FaInstagram,
-    },
-    {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/company/cuk-foods/",
-      icon: FaLinkedinIn,
-    },
-  ];
 
   return (
     <footer className="bg-cuk-navy text-cuk-cream">
@@ -116,21 +88,21 @@ export default function Footer({ lang, dict }: FooterProps) {
           <ul className="space-y-3 text-sm text-white/70">
             <li>
               <a
-                href="tel:01000000000"
+                href={contact.phone.href}
                 className="transition hover:text-cuk-orange"
                 dir="ltr"
               >
-                {dict.phone}
+                {contact.phone.label}
               </a>
             </li>
 
             <li>
               <a
-                href="mailto:hello@cuk.eg"
+                href={contact.email.href}
                 className="transition hover:text-cuk-orange"
                 dir="ltr"
               >
-                {dict.emailLabel}
+                {contact.email.label}
               </a>
             </li>
 
@@ -141,7 +113,7 @@ export default function Footer({ lang, dict }: FooterProps) {
         {/* Social */}
         <div>
           <h3 className="mb-5 text-sm font-bold text-cuk-orange">
-            {lang === "ar" ? "تابعنا" : "Follow Us"}
+            {dict.socialTitle}
           </h3>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -175,6 +147,21 @@ export default function Footer({ lang, dict }: FooterProps) {
               </span>
             ))}
           </div>
+
+          <nav
+            aria-label={dict.policiesLabel}
+            className="flex flex-wrap gap-x-5 gap-y-2"
+          >
+            {dict.policyLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={localizedHref(lang, link.href)}
+                className="text-xs text-white/70 transition hover:text-cuk-orange"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
           <p className="text-xs text-white/55">{dict.rights}</p>
         </div>

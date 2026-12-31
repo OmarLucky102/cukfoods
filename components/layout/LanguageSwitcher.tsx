@@ -39,7 +39,7 @@ export default function LanguageSwitcher({
       disabled={isPending}
       aria-label={label}
       title={label}
-      className="flex h-10 items-center gap-1.5 rounded-full border border-cuk-navy/15 px-2.5 text-xs font-bold text-cuk-navy transition hover:border-cuk-orange hover:text-cuk-orange disabled:opacity-60 md:h-11 md:px-3"
+      className="flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-cuk-navy/15 px-2.5 text-xs font-bold text-cuk-navy transition hover:border-cuk-orange hover:text-cuk-orange disabled:opacity-60 md:h-11 md:px-3"
     >
       <svg
         aria-hidden="true"
@@ -54,7 +54,13 @@ export default function LanguageSwitcher({
         <path d="M12 3a14 14 0 0 1 0 18" />
         <path d="M12 3a14 14 0 0 0 0 18" />
       </svg>
-      <span className="hidden sm:inline">{targetLabel}</span>
+      {/* The label is in the other language, so it needs that language's font. */}
+      <span
+        lang={nextLocale}
+        className={`hidden sm:inline lg:hidden xl:inline ${nextLocale === "ar" ? "font-arabic" : "font-latin"}`}
+      >
+        {targetLabel}
+      </span>
     </button>
   );
 }

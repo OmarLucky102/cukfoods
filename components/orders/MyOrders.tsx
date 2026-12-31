@@ -1,124 +1,90 @@
-
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useId, useState, type FormEvent } from "react";
+import type { Dictionary } from "@/lib/i18n";
+import type { Locale } from "@/lib/locale";
 
-export type OrderItem = {
-  name: string;
-  quantity: number;
-  price: number;
-};
+type PaymentStatus = "paid" | "pending" | "failed" | "refunded";
 
-export type Order = {
-  id: string;
+type Order = {
   orderNumber: string;
   createdAt: string;
-  total: number;
-  paymentStatus: "paid" | "pending" | "failed" | "refunded";
-  orderStatus: string;
-  items: OrderItem[];
+  totalMinor: number;
+  paymentStatus: PaymentStatus;
+  fulfillmentStatus: string;
+  items: { name: string; quantity: number; lineTotalMinor: number }[];
 };
 
 type MyOrdersProps = {
-  lang: string;
-  dict: {
-    title: string;
-    subtitle: string;
-    phoneLabel: string;
-    phonePlaceholder: string;
-    search: string;
-    searching: string;
-    searchError: string;
-    invalidPhone: string;
-    empty: string;
-    order: string;
-    orderDate: string;
-    total: string;
-    items: string;
-    quantity: string;
-    paymentStatus: string;
-    orderStatus: string;
-    paymentMethod: string;
-    paid: string;
-    pending: string;
-    failed: string;
-    refunded: string;
-    new: string;
-    confirmed: string;
-    preparing: string;
-    out_for_delivery: string;
-    delivered: string;
-    cancelled: string;
-    unknown: string;
-    currency: string;
-  };
+  lang: Locale;
+  dict: Dictionary["myOrders"];
 };
 
-const paymentStyles = {
-  paid: "bg-[#e6efe4] text-[#496348]",
-  pending: "bg-[#f8efd9] text-[#92702f]",
-  failed: "bg-[#f5e5e1] text-[#a34e3f]",
-  refunded: "bg-purple-100 text-purple-700",
+const paymentStyles: Record<PaymentStatus, string> = {
+  paid: "bg-cuk-blue/10 text-cuk-blue",
+  pending: "bg-cuk-orange/15 text-cuk-navy",
+  failed: "bg-cuk-red/10 text-cuk-red",
+  refunded: "bg-cuk-navy/10 text-cuk-navy",
 };
 
-function formatPrice(amount: number, lang: string, currency: string) {
-  return `${amount.toLocaleString(lang === "ar" ? "ar-EG" : "en-US")} ${currency}`;
+const fulfillmentStatuses = [
+  "new",
+  "confirmed",
+  "preparing",
+  "out_for_delivery",
+  "delivered",
+  "cancelled",
+] as const;
+
+const inputClass =
+  "mt-2 h-12 w-full rounded-2xl border border-cuk-navy/15 bg-cuk-cream px-4 text-start text-sm text-cuk-navy outline-none transition placeholder:text-cuk-navy/40 focus:border-cuk-orange";
+
+function formatPrice(minor: number, lang: Locale, currency: string) {
+  return `${(minor / 100).toLocaleString(lang === "ar" ? "ar-EG" : "en-US")} ${currency}`;
 }
 
-function formatDate(date: string, lang: string) {
+function formatDate(date: string, lang: Locale) {
   return new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : "en-GB", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
+    dateStyle: "long",
   }).format(new Date(date));
 }
 
 export default function MyOrders({ lang, dict }: MyOrdersProps) {
-  const isArabic = lang === "ar";
-  const [phone, setPhone] = useState("");
-  const [orders, setOrders] = useState<Order[]>([]);
+  const fieldPrefix = useId();
+  const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(false);
-  const [searched, setSearched] = useState(false);
   const [error, setError] = useState("");
 
-  const paymentLabels = {
-    paid: dict.paid,
-    pending: dict.pending,
-    failed: dict.failed,
-    refunded: dict.refunded,
+  const errorMessages: Record<string, string> = {
+    INVALID_ORDER_NUMBER: dict.invalidOrderNumber,
+    INVALID_PHONE: dict.invalidPhone,
+    ORDER_NOT_FOUND: dict.empty,
   };
 
   async function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    const normalizedPhone = phone.replace(/\s+/g, "").trim();
-
-    if (!normalizedPhone) {
-      setError(dict.invalidPhone);
-      return;
-    }
+    const form = new FormData(event.currentTarget);
 
     setLoading(true);
     setError("");
-    setSearched(false);
+    setOrder(null);
 
     try {
-      const response = await fetch("/api/orders/by-phone", {
+      const response = await fetch("/api/orders/lookup", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ phone: normalizedPhone }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          orderNumber: form.get("orderNumber"),
+          phone: form.get("phone"),
+        }),
       });
-
       const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(data.error || "Failed to fetch orders");
+      if (response.ok) {
+        setOrder(data.order);
+      } else {
+        setError(errorMessages[data.error] ?? dict.searchError);
       }
-
-      setOrders(data.orders);
-      setSearched(true);
     } catch {
       setError(dict.searchError);
     } finally {
@@ -126,149 +92,138 @@ export default function MyOrders({ lang, dict }: MyOrdersProps) {
     }
   }
 
-  return (
-    <main
-      dir={isArabic ? "rtl" : "ltr"}
-      className="min-h-screen text-[#292820]"
-    >
-      <div className="mx-auto max-w-5xl px-5 py-14 md:px-8 md:py-20">
-        <header className="mb-12 text-center">
-          <span className="mb-4 inline-block text-xs font-semibold tracking-[0.2em] text-[#77756d]">
-            CUK! — {dict.title}
-          </span>
+  const fulfillment = fulfillmentStatuses.find(
+    (status) => status === order?.fulfillmentStatus,
+  );
 
-          <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl">
+  return (
+    <section className="container section-padding">
+      <div className="mx-auto max-w-2xl">
+        <header className="text-center">
+          <h1 className="text-4xl font-bold leading-tight text-cuk-navy md:text-6xl">
             {dict.title}
           </h1>
-
-          <p className="mx-auto max-w-md text-sm leading-7 text-[#77756d] md:text-base">
+          <p className="mx-auto mt-4 max-w-md text-sm leading-8 text-cuk-navy/65 md:text-base">
             {dict.subtitle}
           </p>
         </header>
 
-        <section className="mx-auto mb-14 max-w-xl rounded-2xl border border-[#eae5d9] bg-white p-6 shadow-[0_8px_35px_rgba(50,40,20,0.04)] md:p-8">
-          <form onSubmit={handleSearch}>
-            <label
-              htmlFor="phone"
-              className="mb-3 block text-sm font-semibold"
-            >
-              {dict.phoneLabel}
-            </label>
-
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <input
-                id="phone"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                placeholder={dict.phonePlaceholder}
-                value={phone}
-                onChange={(event) => setPhone(event.target.value)}
-                className="min-w-0 flex-1 rounded-xl border border-[#e8e3d8] bg-[#faf9f6] px-4 py-3.5 text-left text-sm outline-none transition placeholder:text-[#aaa69b] focus:border-[#a8794e] focus:ring-2 focus:ring-[#a8794e]/10"
-                dir="ltr"
-              />
-
-              <button
-                type="submit"
-                disabled={loading}
-                className="rounded-xl bg-[#d96800] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#494638] disabled:cursor-not-allowed disabled:opacity-60 hover:cursor-pointer"
+        <form
+          onSubmit={handleSearch}
+          className="mt-9 rounded-[28px] border border-cuk-navy/10 bg-cuk-sand p-6 md:p-8"
+        >
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor={`${fieldPrefix}-order-number`}
+                className="text-xs font-bold text-cuk-navy"
               >
-                {loading ? dict.searching : dict.search}
-              </button>
+                {dict.orderNumberLabel}
+              </label>
+              <input
+                id={`${fieldPrefix}-order-number`}
+                name="orderNumber"
+                required
+                dir="ltr"
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                placeholder="CUK-20260101-XXXXXXXXXX"
+                aria-describedby={`${fieldPrefix}-hint`}
+                className={inputClass}
+              />
             </div>
 
-            {error && (
-              <p role="alert" className="mt-3 text-sm text-[#b34e40]">
-                {error}
-              </p>
-            )}
-          </form>
-        </section>
+            <div>
+              <label
+                htmlFor={`${fieldPrefix}-phone`}
+                className="text-xs font-bold text-cuk-navy"
+              >
+                {dict.phoneLabel}
+              </label>
+              <input
+                id={`${fieldPrefix}-phone`}
+                name="phone"
+                type="tel"
+                required
+                dir="ltr"
+                autoComplete="tel"
+                placeholder={dict.phonePlaceholder}
+                className={inputClass}
+              />
+            </div>
+          </div>
 
-        {searched && (
-          <section>
-            <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-xl font-bold">{dict.title}</h2>
-              <span className="text-sm text-[#858176]">
-                {orders.length} {dict.order}
+          <p
+            id={`${fieldPrefix}-hint`}
+            className="mt-3 text-xs leading-6 text-cuk-navy/60"
+          >
+            {dict.orderNumberHint}
+          </p>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-cuk-orange px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#d96800] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          >
+            {loading ? dict.searching : dict.search}
+          </button>
+
+          {error && (
+            <p role="alert" className="mt-4 text-sm leading-7 text-cuk-red">
+              {error}
+            </p>
+          )}
+        </form>
+
+        {order && (
+          <article className="mt-6 overflow-hidden rounded-[28px] border border-cuk-navy/10 bg-cuk-sand text-cuk-navy">
+            <div className="flex flex-col gap-4 border-b border-cuk-navy/10 p-6 sm:flex-row sm:items-center sm:justify-between md:px-8">
+              <div>
+                <h2 className="text-base font-bold">
+                  <bdi dir="ltr">{order.orderNumber}</bdi>
+                </h2>
+                <p className="mt-1 text-xs leading-6 text-cuk-navy/60">
+                  {formatDate(order.createdAt, lang)}
+                </p>
+                <p className="text-xs leading-6 text-cuk-navy/60">
+                  {dict.orderStatus}: {dict[fulfillment ?? "unknown"]}
+                </p>
+              </div>
+
+              <span
+                className={`w-fit rounded-full px-3 py-1.5 text-xs font-bold ${paymentStyles[order.paymentStatus]}`}
+              >
+                {dict[order.paymentStatus]}
               </span>
             </div>
 
-            {orders.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[#ded8cb] bg-white px-6 py-16 text-center">
-                <h3 className="mb-2 text-lg font-semibold">{dict.empty}</h3>
-              </div>
-            ) : (
-              <div className="space-y-5">
-                {orders.map((order) => (
-                  <article
-                    key={order.id}
-                    className="overflow-hidden rounded-2xl border border-[#eae5d9] bg-white"
-                  >
-                    <div className="flex flex-col gap-4 border-b border-[#f0ede6] p-5 sm:flex-row sm:items-center sm:justify-between md:px-7">
-                      <div>
-                        <p className="mb-1 text-xs text-[#858176]">
-                          {dict.order}
-                        </p>
-                        <h3 className="text-base font-bold" dir="ltr">
-                          {order.orderNumber}
-                        </h3>
-                        <p className="mt-2 text-xs text-[#858176]">
-                          {formatDate(order.createdAt, lang)}
-                        </p>
-                      </div>
+            <ul className="space-y-3 p-6 md:px-8">
+              {order.items.map((item, index) => (
+                <li
+                  key={index}
+                  className="flex items-center justify-between gap-4 text-sm"
+                >
+                  <span>
+                    {item.name}{" "}
+                    <span className="text-cuk-navy/60">× {item.quantity}</span>
+                  </span>
+                  <span className="shrink-0 font-bold">
+                    {formatPrice(item.lineTotalMinor, lang, dict.currency)}
+                  </span>
+                </li>
+              ))}
+            </ul>
 
-                      <span
-                        className={`w-fit rounded-full px-3 py-1.5 text-xs font-semibold ${paymentStyles[order.paymentStatus]}`}
-                      >
-                        {paymentLabels[order.paymentStatus]}
-                      </span>
-                    </div>
-
-                    <div className="space-y-3 p-5 md:px-7">
-                      <p className="mb-4 text-xs font-semibold text-[#858176]">
-                        {dict.items}
-                      </p>
-
-                      {order.items.map((item, index) => (
-                        <div
-                          key={`${order.id}-${index}`}
-                          className="flex items-center justify-between gap-4 text-sm"
-                        >
-                          <span className="text-[#555349]">
-                            {item.name}
-                            <span className="mx-2 text-[#99958a]">
-                              × {item.quantity}
-                            </span>
-                          </span>
-
-                          <span className="shrink-0 font-medium" dir="ltr">
-                            {formatPrice(
-                              item.price * item.quantity,
-                              lang,
-                              dict.currency
-                            )}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center justify-between border-t border-[#f0ede6] bg-[#faf9f6] px-5 py-4 md:px-7">
-                      <span className="text-sm font-semibold">
-                        {dict.total}
-                      </span>
-                      <span className="text-lg font-bold" dir="ltr">
-                        {formatPrice(order.total, lang, dict.currency)}
-                      </span>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
+            <div className="flex items-center justify-between border-t border-cuk-navy/10 px-6 py-5 md:px-8">
+              <span className="text-sm font-bold">{dict.total}</span>
+              <span className="text-lg font-bold">
+                {formatPrice(order.totalMinor, lang, dict.currency)}
+              </span>
+            </div>
+          </article>
         )}
       </div>
-    </main>
+    </section>
   );
 }
-

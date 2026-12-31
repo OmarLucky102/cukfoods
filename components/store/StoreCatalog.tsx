@@ -109,14 +109,6 @@ export default function StoreCatalog({
             </label>
           </div>
         </div>
-
-        <p className="mt-4 flex items-start gap-2 text-xs leading-6 text-cuk-navy/60">
-          <span
-            aria-hidden="true"
-            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cuk-red"
-          />
-          {labels.note}
-        </p>
       </div>
 
       {visibleProducts.length > 0 ? (
