@@ -23,8 +23,8 @@ const COVER_SRCS = [
   "/images/covers/COVER 04 WEB.png",
 ];
 
-const SLIDE_DURATION = 700;
-const AUTO_INTERVAL = 4500;
+const SLIDE_DURATION = 1100;
+const AUTO_INTERVAL = 6000;
 
 export default function Banner({ dict }: BannerProps) {
   const count = COVER_SRCS.length;
@@ -199,7 +199,7 @@ export default function Banner({ dict }: BannerProps) {
           style={{ transform: `translateX(-${position * 100}%)` }}
           className={`flex ${
             withTransition
-              ? "transition-transform duration-700 ease-[cubic-bezier(0.22,0.8,0.26,1)]"
+              ? "transition-transform duration-1100 ease-glide"
               : ""
           }`}
         >
@@ -236,7 +236,7 @@ export default function Banner({ dict }: BannerProps) {
           type="button"
           onClick={goPrev}
           aria-label={dict.previous}
-          className="absolute start-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#061D68] shadow-md transition hover:scale-105 hover:bg-white sm:flex md:start-6 md:h-12 md:w-12"
+          className="absolute start-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#061D68] shadow-md transition hover:bg-white sm:flex md:start-6 md:h-12 md:w-12"
         >
           <svg
             aria-hidden="true"
@@ -256,7 +256,7 @@ export default function Banner({ dict }: BannerProps) {
           type="button"
           onClick={goNext}
           aria-label={dict.next}
-          className="absolute end-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#061D68] shadow-md transition hover:scale-105 hover:bg-white sm:flex md:end-6 md:h-12 md:w-12"
+          className="absolute end-3 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#061D68] shadow-md transition hover:bg-white sm:flex md:end-6 md:h-12 md:w-12"
         >
           <svg
             aria-hidden="true"
@@ -283,7 +283,7 @@ export default function Banner({ dict }: BannerProps) {
                 onClick={() => goTo(index)}
                 aria-label={format(dict.goTo, { index: index + 1 })}
                 aria-current={isActive ? "true" : undefined}
-                className={`h-1.5 rounded-full transition-all duration-300 md:h-2 ${
+                className={`h-1.5 rounded-full transition-all duration-500 md:h-2 ${
                   isActive
                     ? "w-5 bg-[#F47800] md:w-7"
                     : "w-1.5 bg-white/60 hover:bg-white md:w-2"

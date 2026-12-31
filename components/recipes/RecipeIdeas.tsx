@@ -37,7 +37,7 @@ export default function RecipeIdeas({ dict }: RecipeIdeasProps) {
                   alt={item.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition duration-500 hover:scale-105"
+                  className="object-cover transition duration-700 hover:scale-[1.02]"
                 />
               </div>
               <div className="px-6 pb-6 pt-5">

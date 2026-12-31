@@ -15,13 +15,13 @@ export default function FaqList({ lang, dict }: FaqListProps) {
         {dict.items.map((item) => (
           <details
             key={item.id}
-            className="group rounded-2xl border border-cuk-navy/10 bg-cuk-sand transition open:border-cuk-orange/60 hover:border-cuk-orange"
+            className="faq-item group rounded-2xl border border-cuk-navy/10 bg-cuk-sand transition open:border-cuk-orange/60 hover:border-cuk-orange"
           >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl px-5 py-5 text-sm font-bold leading-7 text-cuk-navy md:px-7 md:text-base [&::-webkit-details-marker]:hidden">
               {item.question}
               <Icon
                 name="chevronDown"
-                className="h-5 w-5 shrink-0 text-cuk-orange transition-transform group-open:rotate-180"
+                className="h-5 w-5 shrink-0 text-cuk-orange transition-transform duration-300 group-open:rotate-180"
               />
             </summary>
 

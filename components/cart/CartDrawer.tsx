@@ -35,7 +35,7 @@ export default function CartDrawer({
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
+    closeButtonRef.current?.focus({ preventScroll: true });
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") closeCart();
@@ -48,14 +48,19 @@ export default function CartDrawer({
     };
   }, [isOpen, closeCart]);
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-[80]">
+    <div
+      inert={!isOpen}
+      className={`fixed inset-0 z-[80] overflow-hidden ${
+        isOpen ? "visible" : "invisible transition-[visibility] duration-400"
+      }`}
+    >
       <button
         type="button"
         aria-label={labels.close}
-        className="absolute inset-0 h-full w-full cursor-default bg-cuk-navy/45 backdrop-blur-[2px]"
+        className={`absolute inset-0 h-full w-full cursor-default bg-cuk-navy/45 transition-opacity duration-400 ${
+          isOpen ? "opacity-100" : "opacity-0"
+        }`}
         onClick={closeCart}
       />
 
@@ -63,7 +68,9 @@ export default function CartDrawer({
         role="dialog"
         aria-modal="true"
         aria-labelledby="cart-title"
-        className="absolute inset-y-0 end-0 flex w-full max-w-md flex-col bg-cuk-cream shadow-2xl"
+        className={`absolute inset-y-0 end-0 flex w-full max-w-md flex-col bg-cuk-cream shadow-2xl transition-transform duration-400 ease-glide ${
+          isOpen ? "translate-x-0" : "translate-x-full rtl:-translate-x-full"
+        }`}
       >
         <header className="flex items-center justify-between border-b border-cuk-navy/10 px-5 py-5 md:px-6">
           <h2 id="cart-title" className="text-xl font-bold text-cuk-navy">

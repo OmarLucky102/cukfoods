@@ -7,6 +7,12 @@
   --color-cuk-red: #e2121d;
   --color-cuk-cream: #fdf7e1;
   --color-cuk-sand: #fbf3dd;
+
+  /* Motion: every plain `transition` class uses these two defaults. Large
+     moves (hero, cart, menu) use ease-glide, which starts and ends gently. */
+  --default-transition-duration: 240ms;
+  --default-transition-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1);
+  --ease-glide: cubic-bezier(0.45, 0, 0.15, 1);
 }
 
 :root {
@@ -23,6 +29,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps the page from jumping sideways when the cart locks scrolling. */
+  scrollbar-gutter: stable;
 }
 
 
@@ -109,7 +117,7 @@ a {
 
 .marquee-track {
   --marquee-shift: calc(-100% / 4);
-  animation: marquee 25s linear infinite;
+  animation: marquee 40s linear infinite;
 }
 
 [dir="rtl"] .marquee-track {
@@ -123,7 +131,7 @@ a {
 
 .flip-card {
   transform-style: preserve-3d;
-  transition: transform 750ms cubic-bezier(0.22, 0.8, 0.26, 1);
+  transition: transform 1100ms var(--ease-glide);
   will-change: transform;
 }
 
@@ -136,8 +144,42 @@ a {
   transform: rotateY(180deg);
 }
 
+/* FAQ answers open and close gradually. Browsers without support just toggle. */
+@supports (interpolate-size: allow-keywords) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-item::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      height 320ms var(--ease-glide),
+      opacity 320ms ease,
+      content-visibility 320ms allow-discrete;
+  }
+
+  .faq-item[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+
+/* 1ms rather than none, so transitionend still fires for the hero slides. */
 @media (prefers-reduced-motion: reduce) {
-  .flip-card {
-    transition-duration: 1ms;
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after,
+  ::details-content {
+    transition-duration: 1ms !important;
+  }
+
+  .marquee-track {
+    animation: none;
   }
 }

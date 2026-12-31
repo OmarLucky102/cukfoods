@@ -114,12 +114,15 @@ export default function Navbar({ lang, dict }: NavbarProps) {
         </div>
       </nav>
 
-      {mobileOpen && (
-        <div
-          id="mobile-menu"
-          className="border-t border-cuk-navy/10 bg-cuk-cream lg:hidden"
-        >
-          <div className="container flex flex-col py-4">
+      <div
+        id="mobile-menu"
+        inert={!mobileOpen}
+        className={`grid bg-cuk-cream transition-[grid-template-rows] duration-300 ease-glide lg:hidden ${
+          mobileOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+        }`}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="container flex flex-col border-t border-cuk-navy/10 py-4">
             {[...links, { label: dict.myOrders, href: "/my-orders" }].map((link) => (
               <Link
                 key={link.href}
@@ -140,7 +143,7 @@ export default function Navbar({ lang, dict }: NavbarProps) {
             </Link>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

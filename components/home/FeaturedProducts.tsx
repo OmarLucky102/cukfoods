@@ -35,7 +35,7 @@ export default function FeaturedProducts({
           return (
             <article
               key={product.id}
-              className="group overflow-hidden rounded-2xl border border-[#00175F]/10 bg-white/30 transition duration-300 hover:-translate-y-1 hover:shadow-xl"
+              className="group overflow-hidden rounded-2xl border border-[#00175F]/10 bg-white/30 transition duration-400 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(0,23,95,0.08)]"
             >
               <Link href={localizedHref(lang, `/store/${product.id}`)}>
                 <div className="relative aspect-square overflow-hidden bg-[#ffffff]">
@@ -43,7 +43,7 @@ export default function FeaturedProducts({
                     src={product.image}
                     alt={label.name}
                     fill
-                    className="object-contain p-3 transition duration-500 group-hover:scale-105"
+                    className="object-contain p-3 transition duration-700 group-hover:scale-[1.02]"
                     sizes="(max-width: 768px) 50vw, 25vw"
                   />
                 </div>

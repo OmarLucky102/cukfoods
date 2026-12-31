@@ -51,6 +51,7 @@ export default async function RootLayout({
     <html
       lang={lang}
       dir={getDirection(lang)}
+      data-scroll-behavior="smooth"
       className={`${nohemi.variable} ${alexandria.variable} ${rakkas.variable}`}
     >
       <body>

@@ -27,8 +27,8 @@ type FoodFlipCardProps = {
   };
 };
 
-const FLIP_DURATION = 750;
-const AUTO_INTERVAL = 4200;
+const FLIP_DURATION = 1100;
+const AUTO_INTERVAL = 5500;
 
 export default function FoodFlipCard({
   foods,
@@ -177,7 +177,7 @@ export default function FoodFlipCard({
                     alt={`${food.name} — ${imageAlt}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover transition duration-700 group-hover:scale-[1.03]"
+                    className="object-cover transition duration-700 group-hover:scale-[1.02]"
                     loading="eager"
                     fetchPriority={
                       !backFace && index === 0 ? "high" : undefined
@@ -213,7 +213,7 @@ export default function FoodFlipCard({
               onClick={() => flipTo(index)}
               aria-label={labels.showFood.replace("{name}", food.name)}
               aria-pressed={isActive}
-              className={`h-2.5 rounded-full transition-all duration-300 ${
+              className={`h-2.5 rounded-full transition-all duration-500 ${
                 isActive
                   ? "w-7 bg-[#E2121D]"
                   : "w-2.5 bg-[#002789]/20 hover:bg-[#002789]/45"

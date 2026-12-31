@@ -29,7 +29,7 @@ export default function ProductCard({
   const productHref = localizedHref(lang, `/store/${product.id}`);
 
   return (
-    <article className="group flex flex-col rounded-[26px] border border-cuk-navy/12 bg-cuk-cream transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(0,23,95,0.08)]">
+    <article className="group flex flex-col rounded-[26px] border border-cuk-navy/12 bg-cuk-cream transition duration-400 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_rgba(0,23,95,0.08)]">
       <Link
         href={productHref}
         className="relative block aspect-[4/5] overflow-hidden rounded-[20px] bg-cuk-sand"
@@ -39,7 +39,7 @@ export default function ProductCard({
           alt={label.name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover transition duration-500 group-hover:scale-[1.03]"
+          className="object-cover transition duration-700 group-hover:scale-[1.02]"
         />
       </Link>
 
