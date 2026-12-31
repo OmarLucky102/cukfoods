@@ -8,6 +8,7 @@ import {
   parseKashierAmountToMinor,
   verifyKashierWebhookSignature,
 } from "@/lib/server/kashier";
+import { kashierLookupTransactionId } from "@/lib/server/kashier-reconcile";
 import type { PaymentResultStatus } from "@/lib/server/payment-state";
 import {
   PaymentRepositoryError,
@@ -433,10 +434,16 @@ export async function POST(request: NextRequest) {
       return json({ error: "CALLBACK_MISMATCH" }, 400);
     }
 
-    const ignoreReason = ignoreReasonForEvent(
-      callback.event,
-      callback.status
-    );
+    // The status page may have confirmed this same payment first. Without this
+    // the webhook would look like a second charge and be flagged for review.
+    const alreadyConfirmed =
+      PAYMENT_EVENTS.has(callback.event) &&
+      callback.status === "SUCCESS" &&
+      payment.providerTransactionId ===
+        kashierLookupTransactionId(callback.kashierOrderId);
+    const ignoreReason = alreadyConfirmed
+      ? "KASHIER_ALREADY_CONFIRMED_BY_LOOKUP"
+      : ignoreReasonForEvent(callback.event, callback.status);
 
     const result: PaymentResultStatus =
       callback.event === "refund"

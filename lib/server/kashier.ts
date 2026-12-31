@@ -540,36 +540,24 @@ function getKashierWebhookPaymentApiKey(): string {
   return getKashierWebhookConfig().paymentApiKey;
 }
 
-export async function getKashierSessionPayment(
-  sessionId: string,
-  providedConfig?: KashierConfig
+async function getFromKashier(
+  path: string,
+  config: KashierConfig
 ): Promise<unknown> {
-  if (!SESSION_ID_PATTERN.test(sessionId)) {
-    throw new KashierProviderError(
-      "rejected",
-      400,
-      "Invalid Kashier session id"
-    );
-  }
-
-  const config = providedConfig ?? getKashierConfig();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), SESSION_TIMEOUT_MS);
   let response: Response;
 
   try {
-    response = await fetch(
-      `${config.apiBaseUrl}/v3/payment/sessions/${encodeURIComponent(sessionId)}/payment`,
-      {
-        method: "GET",
-        headers: {
-          Authorization: config.secretKey,
-          Accept: "application/json",
-        },
-        cache: "no-store",
-        signal: controller.signal,
-      }
-    );
+    response = await fetch(`${config.apiBaseUrl}${path}`, {
+      method: "GET",
+      headers: {
+        Authorization: config.secretKey,
+        Accept: "application/json",
+      },
+      cache: "no-store",
+      signal: controller.signal,
+    });
   } catch {
     throw new KashierProviderError(
       "ambiguous",
@@ -595,7 +583,7 @@ export async function getKashierSessionPayment(
       throw new KashierProviderError(
         "rejected",
         response.status,
-        "Payment provider rejected the session lookup",
+        "Payment provider rejected the lookup",
         providerDetail
       );
     }
@@ -612,10 +600,39 @@ export async function getKashierSessionPayment(
     throw new KashierProviderError(
       "ambiguous",
       200,
-      "Provider returned an invalid session response"
+      "Provider returned an invalid lookup response"
     );
   }
 
   return body;
+}
+
+export async function getKashierSessionPayment(
+  sessionId: string,
+  providedConfig?: KashierConfig
+): Promise<unknown> {
+  if (!SESSION_ID_PATTERN.test(sessionId)) {
+    throw new KashierProviderError(
+      "rejected",
+      400,
+      "Invalid Kashier session id"
+    );
+  }
+
+  return getFromKashier(
+    `/v3/payment/sessions/${encodeURIComponent(sessionId)}/payment`,
+    providedConfig ?? getKashierConfig()
+  );
+}
+
+/** Finds orders whose merchant reference contains the given text. */
+export async function searchKashierOrders(
+  merchantReference: string,
+  config: KashierConfig
+): Promise<unknown> {
+  return getFromKashier(
+    `/v3/payment/orders?search=${encodeURIComponent(merchantReference)}`,
+    config
+  );
 }
 

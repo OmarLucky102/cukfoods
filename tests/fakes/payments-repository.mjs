@@ -482,6 +482,20 @@ export async function getPaymentByMerchantReference(merchantReference) {
   return null;
 }
 
+export async function getActiveKashierPayment(orderId) {
+  const [payment] = [...state.payments.values()]
+    .filter(
+      (candidate) =>
+        candidate.orderId === orderId &&
+        candidate.provider === "kashier" &&
+        ACTIVE_STATUSES.has(candidate.status) &&
+        candidate.providerIntentionId !== null
+    )
+    .sort((a, b) => b.attemptNo - a.attemptNo);
+
+  return payment ? toWebhookPayment(payment) : null;
+}
+
 export async function applyVerifiedPaymentResult(input) {
   const paymentId = requireUuid(input.paymentId, "Payment id");
   const payment = state.payments.get(paymentId);

@@ -1169,6 +1169,26 @@ export async function getPaymentByMerchantReference(
   return toPaymobWebhookPayment(rows[0]);
 }
 
+/** The order's open Kashier attempt that already has a checkout session. */
+export async function getActiveKashierPayment(
+  orderIdInput: string
+): Promise<PaymobWebhookPayment | null> {
+  const orderId = requireUuid(orderIdInput, "Order id");
+  const pool = getDbPool();
+  const [rows] = await pool.execute<PaymobWebhookPaymentRow[]>(
+    `${WEBHOOK_PAYMENT_SELECT}
+     WHERE p.order_id = ?
+       AND p.provider = 'kashier'
+       AND p.status IN ('initiated', 'pending')
+       AND p.provider_intention_id IS NOT NULL
+     ORDER BY p.attempt_no DESC
+     LIMIT 1`,
+    [orderId]
+  );
+
+  return toPaymobWebhookPayment(rows[0]);
+}
+
 export type VerifiedPaymentResultInput = {
   paymentId: string;
   provider?: PaymentProvider;

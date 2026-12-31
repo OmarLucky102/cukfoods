@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { reconcileKashierPayment } from "@/lib/server/kashier-reconcile";
 import {
   ORDER_ACCESS_COOKIE_NAME,
   verifyOrderAccessCookie,
@@ -29,6 +30,8 @@ export async function GET(
         401
       );
     }
+
+    await reconcileKashierPayment(orderId);
 
     const view = await getOrderPaymentView(orderId);
 
