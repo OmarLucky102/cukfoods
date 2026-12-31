@@ -1,15 +1,15 @@
 import Button from "@/components/ui/Button";
 import Eyebrow from "@/components/ui/Eyebrow";
-import Icon from "@/components/ui/Icon";
 import RecipeCard from "@/components/recipes/RecipeCard";
 import type { Product } from "@/data/products";
-import { getRecipesForCategory } from "@/data/recipes";
+import { getRecipeForProduct } from "@/data/recipes";
 import type { Dictionary } from "@/lib/i18n";
 import { localizedHref, type Locale } from "@/lib/locale";
 
 type ProductRecipesProps = {
   lang: Locale;
   product: Product;
+  productName: string;
   dict: Dictionary["pages"]["productDetail"]["recipes"];
   recipeDict: Dictionary["pages"]["recipes"];
 };
@@ -17,11 +17,11 @@ type ProductRecipesProps = {
 export default function ProductRecipes({
   lang,
   product,
+  productName,
   dict,
   recipeDict,
 }: ProductRecipesProps) {
-  const relatedRecipes = getRecipesForCategory(product.category);
-  const recipesHref = localizedHref(lang, "/recipes");
+  const recipe = getRecipeForProduct(product.id);
 
   return (
     <section className="container pb-16 md:pb-20">
@@ -37,43 +37,19 @@ export default function ProductRecipes({
             </p>
           </div>
 
-          {relatedRecipes.length > 0 && (
-            <Button href={recipesHref} variant="secondary">
-              {dict.allRecipes}
-            </Button>
-          )}
+          <Button href={localizedHref(lang, "/recipes")} variant="secondary">
+            {dict.allRecipes}
+          </Button>
         </div>
 
-        {relatedRecipes.length > 0 ? (
-          <div className="mt-8 space-y-6">
-            {relatedRecipes.map((recipe) => (
-              <RecipeCard
-                key={recipe.id}
-                recipe={recipe}
-                item={recipeDict.items[recipe.id]}
-                ingredientsTitle={recipeDict.ingredientsTitle}
-                tipLabel={recipeDict.tipLabel}
-              />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-8 flex flex-col items-start gap-5 rounded-[30px] border border-dashed border-cuk-navy/20 bg-cuk-sand/60 p-7 sm:flex-row sm:items-center md:p-9">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-cuk-orange/10 text-cuk-orange">
-              <Icon name="sparkle" className="h-7 w-7" />
-            </span>
-            <div className="flex-1">
-              <h3 className="text-xl font-bold text-cuk-navy">
-                {dict.emptyTitle}
-              </h3>
-              <p className="mt-2 max-w-2xl text-sm leading-7 text-cuk-navy/65">
-                {dict.emptyDescription}
-              </p>
-            </div>
-            <Button href={recipesHref} variant="orange">
-              {dict.emptyCta}
-            </Button>
-          </div>
-        )}
+        <div className="mt-8">
+          <RecipeCard
+            recipe={recipe}
+            item={recipeDict.items[recipe.id]}
+            productName={productName}
+            dict={recipeDict}
+          />
+        </div>
       </div>
     </section>
   );

@@ -58,6 +58,7 @@ export default async function ProductPage({
       <ProductRecipes
         lang={lang}
         product={product}
+        productName={dict.products[product.id].name}
         dict={dict.pages.productDetail.recipes}
         recipeDict={dict.pages.recipes}
       />

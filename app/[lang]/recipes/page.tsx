@@ -39,7 +39,11 @@ export default async function RecipesPage({
         dict={dict.pages.recipes}
         labels={{ ...dict.common, ...dict.nav }}
       />
-      <RecipeLibrary lang={lang} labels={dict.pages.recipes} />
+      <RecipeLibrary
+        lang={lang}
+        labels={dict.pages.recipes}
+        productLabels={dict.products}
+      />
       <RecipeTipsBanner dict={dict.pages.recipes.tips} />
       <RecipeIdeas dict={dict.pages.recipes.ideas} />
       <Newsletter lang={lang} dict={dict.home.newsletter} />

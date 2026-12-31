@@ -9,15 +9,20 @@ import {
 } from "@/data/recipes";
 import { formatPlural } from "@/lib/format";
 import type { Dictionary } from "@/lib/i18n";
-import type { Locale } from "@/lib/locale";
+import { localizedHref, type Locale } from "@/lib/locale";
 import RecipeCard from "./RecipeCard";
 
 type RecipeLibraryProps = {
   lang: Locale;
   labels: Dictionary["pages"]["recipes"];
+  productLabels: Dictionary["products"];
 };
 
-export default function RecipeLibrary({ lang, labels }: RecipeLibraryProps) {
+export default function RecipeLibrary({
+  lang,
+  labels,
+  productLabels,
+}: RecipeLibraryProps) {
   const [filter, setFilter] = useState<RecipeFilter>("all");
 
   const visibleRecipes = useMemo(
@@ -78,8 +83,9 @@ export default function RecipeLibrary({ lang, labels }: RecipeLibraryProps) {
             key={recipe.id}
             recipe={recipe}
             item={labels.items[recipe.id]}
-            ingredientsTitle={labels.ingredientsTitle}
-            tipLabel={labels.tipLabel}
+            productName={productLabels[recipe.productId].name}
+            productHref={localizedHref(lang, `/store/${recipe.productId}`)}
+            dict={labels}
           />
         ))}
       </div>

@@ -1,21 +1,38 @@
 import Image from "next/image";
-import Icon from "@/components/ui/Icon";
+import Link from "next/link";
 import type { RecipeId, RecipeMeta } from "@/data/recipes";
 import type { Dictionary } from "@/lib/i18n";
 
 type RecipeCardProps = {
   recipe: RecipeMeta;
   item: Dictionary["pages"]["recipes"]["items"][RecipeId];
-  ingredientsTitle: string;
-  tipLabel: string;
+  productName: string;
+  /** Set where the card is shown away from its product page. */
+  productHref?: string;
+  dict: Pick<
+    Dictionary["pages"]["recipes"],
+    "ingredientsTitle" | "tipLabel" | "labels"
+  >;
 };
 
 export default function RecipeCard({
   recipe,
   item,
-  ingredientsTitle,
-  tipLabel,
+  productName,
+  productHref,
+  dict,
 }: RecipeCardProps) {
+  const { ingredientsTitle, tipLabel, labels } = dict;
+  const methods = [
+    { label: labels.bestMethod, value: item.bestMethod },
+    { label: labels.alternative, value: item.alternative },
+  ];
+  const notes = [
+    { label: labels.serveWith, value: item.serveWith },
+    ...("heat" in item ? [{ label: labels.heat, value: item.heat }] : []),
+    ...("tip" in item ? [{ label: tipLabel, value: item.tip }] : []),
+  ];
+
   return (
     <article className="rounded-[30px] border border-cuk-navy/12 bg-cuk-sand p-5 md:p-8">
       <div className="grid gap-7 lg:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.55fr)] lg:gap-9">
@@ -32,13 +49,13 @@ export default function RecipeCard({
         <div className="flex flex-col">
           <div className="flex flex-wrap gap-2">
             <span className="rounded-full bg-cuk-navy px-4 py-2 text-xs font-bold text-white">
-              {item.product}
+              {productName}
             </span>
             <span className="rounded-full border border-cuk-navy/15 px-4 py-2 text-xs font-bold text-cuk-navy">
-              {item.method}
+              {labels.prepTime}: {item.prepTime}
             </span>
             <span className="rounded-full border border-cuk-navy/15 px-4 py-2 text-xs font-bold text-cuk-navy">
-              {item.servings}
+              {labels.cookTime}: {item.cookTime}
             </span>
           </div>
 
@@ -49,7 +66,21 @@ export default function RecipeCard({
             {item.description}
           </p>
 
-          <div className="mt-7 h-px bg-cuk-navy/10" />
+          <dl className="mt-6 grid gap-3 sm:grid-cols-2">
+            {methods.map((method) => (
+              <div
+                key={method.label}
+                className="rounded-2xl border border-cuk-navy/10 bg-cuk-cream px-4 py-3"
+              >
+                <dt className="text-xs font-bold text-cuk-navy/60">
+                  {method.label}
+                </dt>
+                <dd className="mt-1 text-sm font-bold leading-6 text-cuk-navy">
+                  {method.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
 
           <h3 className="mt-6 text-sm font-bold text-cuk-orange">
             {ingredientsTitle}
@@ -72,7 +103,7 @@ export default function RecipeCard({
       </div>
 
       <div className="mt-8 border-t border-cuk-navy/10 pt-7">
-        <ol className="grid list-none gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="grid list-none gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {item.steps.map((step, index) => (
             <li key={step}>
               <span className="block text-xs font-bold text-cuk-red">
@@ -86,15 +117,26 @@ export default function RecipeCard({
         </ol>
       </div>
 
-      <div className="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-        <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-cuk-navy/10 bg-cuk-cream px-4 py-2 text-xs font-bold text-cuk-navy">
-          <Icon name="sparkle" className="h-4 w-4" />
-          {item.tipBadge}
-        </span>
-        <p className="text-xs leading-6 text-cuk-navy/70">
-          <strong className="font-bold text-cuk-navy">{tipLabel}:</strong>{" "}
-          {item.tip}
-        </p>
+      <div className="mt-7 flex flex-col items-start gap-5 border-t border-cuk-navy/10 pt-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-3xl space-y-2">
+          {notes.map((note) => (
+            <p
+              key={note.label}
+              className="text-xs leading-6 text-cuk-navy/70 md:text-[13px]"
+            >
+              <strong className="font-bold text-cuk-navy">{note.label}:</strong>{" "}
+              {note.value}
+            </p>
+          ))}
+        </div>
+        {productHref && (
+          <Link
+            href={productHref}
+            className="shrink-0 rounded-full bg-cuk-orange px-6 py-3 text-sm font-bold text-white transition hover:bg-[#d96800]"
+          >
+            {labels.viewProduct}
+          </Link>
+        )}
       </div>
     </article>
   );

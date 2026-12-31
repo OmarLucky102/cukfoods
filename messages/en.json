@@ -380,12 +380,9 @@
       },
       "recipes": {
         "eyebrow": "CUK! kitchen",
-        "title": "Recipes to try",
-        "description": "Turn this pack into a meal with these step-by-step CUK! recipes.",
-        "allRecipes": "All recipes",
-        "emptyTitle": "More recipes on the way",
-        "emptyDescription": "We're still perfecting recipes for this product. In the meantime, explore the full CUK! recipe collection for more ideas.",
-        "emptyCta": "Browse recipes"
+        "title": "A recipe for this product",
+        "description": "Turn this pack into a meal, step by step.",
+        "allRecipes": "All recipes"
       },
       "descriptions": {
         "chicken-pane": "Golden, crispy breaded chicken pane with a tender chicken centre. A family favourite for sandwiches, wraps, or a plate with rice and salad — ready for the oven or air fryer.",
@@ -400,15 +397,16 @@
     "recipes": {
       "title": "Our Recipes",
       "eyebrow": "The CUK! recipe book",
-      "description": "Four complete pane and strips recipes, made with ingredients from your kitchen, with step-by-step instructions.",
+      "description": "Seven home-kitchen recipes, one for each product: simple ingredients, clear steps, and a temperature and time for each cooking method.",
       "filtersLabel": "Filter recipes",
       "filters": {
         "all": "All",
         "pane": "Pane",
         "strips": "Strips",
+        "wings": "Wings",
+        "shish": "Shish",
         "air-fryer": "Air fryer",
-        "oven": "Oven",
-        "sandwich": "Sandwich"
+        "oven": "Oven"
       },
       "counts": {
         "zero": "No recipes",
@@ -418,119 +416,219 @@
         "many": "{count} recipes",
         "other": "{count} complete recipes"
       },
-      "note": "CUK! products are frozen and ready to cook. Cooking times vary by product, so follow the pack instructions.",
+      "note": "The centre should reach 75°C whichever way you cook it. Air fryers vary by model, and if the pack says something different, follow the pack.",
       "ingredientsTitle": "Ingredients",
       "tipLabel": "Tip",
+      "labels": {
+        "prepTime": "Prep",
+        "cookTime": "Cook",
+        "bestMethod": "Best method",
+        "alternative": "Alternative",
+        "serveWith": "Serve with",
+        "heat": "Heat",
+        "viewProduct": "View product"
+      },
       "items": {
-        "air-fryer-pane": {
-          "product": "Pane",
-          "method": "Air fryer",
-          "servings": "2–3 people",
-          "title": "Air fryer pane",
-          "description": "The easiest place to start: follow the pack instructions for a crispy outside and a tender centre.",
+        "lemon-butter-pane": {
+          "title": "Lemon butter pane",
+          "description": "Golden, crispy pane with a lemon, butter and garlic sauce made while it cooks.",
+          "prepTime": "5 min",
+          "cookTime": "15 min",
+          "bestMethod": "Air fryer at 200°C, 12–14 minutes",
+          "alternative": "Oven at 200°C on a rack, 18–20 minutes",
           "ingredients": [
-            "4 CUK! pane pieces",
-            "A pinch of black pepper",
-            "½ lemon",
-            "For the sauce: 3 tbsp mayonnaise",
-            "1 tbsp yoghurt",
-            "1 garlic clove, minced",
-            "Juice of ½ lemon",
-            "A little chopped parsley"
+            "500 g CUK! pane",
+            "2 tbsp butter",
+            "2 garlic cloves, finely chopped",
+            "½ cup chicken stock or hot water",
+            "Juice of 1 large lemon and zest of 1 lemon",
+            "1 tsp chopped thyme or parsley",
+            "Salt and black pepper"
           ],
           "steps": [
-            "Preheat the air fryer as directed on the pack.",
-            "Arrange the pieces in a single layer in the basket, leaving space between them.",
-            "Cook for the time on the pack, turning halfway through.",
-            "Mix the sauce ingredients in a bowl and stir in the pepper and parsley.",
-            "Serve hot with the sauce and lemon juice."
+            "Preheat the air fryer to 200°C for 5 minutes.",
+            "Add the pane straight from frozen, with a light spray of oil if you like a darker crust.",
+            "Cook for 12–14 minutes, turning after 7. It should be golden and reach 75°C in the centre.",
+            "Meanwhile, cook the butter and garlic in a pan over medium heat for just 30 seconds, without letting the garlic burn.",
+            "Add the stock, lemon juice and zest and simmer for 3 minutes until slightly reduced. Season with salt and pepper.",
+            "Pour the sauce over right as you serve and scatter with thyme. Left to sit, it will soften the crust."
           ],
-          "tipBadge": "Frozen",
-          "tip": "For a larger batch, cook in two batches rather than one crowded layer, and leave space between the pieces."
+          "serveWith": "Mashed potatoes and a lemon-dressed green salad."
         },
-        "honey-mustard-strips": {
-          "product": "Strips",
-          "method": "Oven",
-          "servings": "3–4 people",
-          "title": "Honey mustard strips",
-          "description": "An oven rack gives them a dry, crisp coating, and the sauce goes on while they're hot so it sinks into every piece.",
+        "nashville-hot-honey-pane": {
+          "title": "Nashville hot honey pane",
+          "description": "Spicy pane coated in cayenne and paprika butter, finished with hot honey.",
+          "prepTime": "5 min",
+          "cookTime": "15 min",
+          "bestMethod": "Air fryer at 200°C, 12–14 minutes",
+          "alternative": "Deep fry at 175°C, 5–6 minutes",
+          "ingredients": [
+            "500 g CUK! spicy pane",
+            "4 tbsp butter",
+            "2 tsp cayenne (fine chilli powder)",
+            "1 tsp smoked paprika",
+            "1 tbsp brown sugar",
+            "½ tsp garlic powder",
+            "For the hot honey: 2 tbsp honey and ½ tsp hot sauce",
+            "Salt"
+          ],
+          "steps": [
+            "Air fry the pane at 200°C for 12–14 minutes, turning halfway. It should reach 75°C in the centre.",
+            "Warm the honey and hot sauce over low heat for 30 seconds, then set aside.",
+            "In a small pan over low heat, stir the butter, cayenne, paprika, brown sugar, garlic powder and salt until melted and smooth.",
+            "Dip each piece in the chilli butter while still hot, or brush it on both sides.",
+            "Drizzle with the hot honey and serve straight away."
+          ],
+          "serveWith": "A brioche bun with coleslaw and pickled cucumber.",
+          "heat": "4 out of 5. The heat comes from the cayenne, and the honey softens it a little. For milder, cut the cayenne to ½ tsp. For hotter, add another ½ tsp and a dash of hot sauce to the honey."
+        },
+        "honey-mustard-strips-wrap": {
+          "title": "Honey mustard strips wrap",
+          "description": "Hot strips and honey mustard slaw rolled in a soft tortilla.",
+          "prepTime": "10 min",
+          "cookTime": "12 min",
+          "bestMethod": "Air fryer at 200°C, 10–12 minutes",
+          "alternative": "Oven at 200°C, 16–18 minutes",
           "ingredients": [
             "500 g CUK! strips",
-            "2 tbsp honey",
-            "2 tbsp mustard",
-            "1 tbsp olive oil",
-            "1 tbsp white vinegar",
-            "A pinch of salt and pepper",
-            "Chilli flakes (optional)"
-          ],
-          "steps": [
-            "Preheat the oven as directed on the pack and set a rack over a lined baking tray.",
-            "Arrange the strips on the rack in a single layer.",
-            "Cook for the time on the pack, turning halfway through.",
-            "Whisk the honey, mustard, oil, vinegar and salt in a bowl.",
-            "Brush the sauce over the strips while hot and serve straight away."
-          ],
-          "tipBadge": "Frozen",
-          "tip": "The rack lets hot air circulate around each piece, so the base stays crisp instead of steaming."
-        },
-        "cool-slaw-sandwich": {
-          "product": "Strips",
-          "method": "Sandwich",
-          "servings": "2 people",
-          "title": "Strips & coleslaw sandwich",
-          "description": "A sandwich that tastes as good at home as it does out: hot crispy strips, cold coleslaw and soft bread.",
-          "ingredients": [
-            "4 CUK! strips",
-            "2 soft buns or 4 small baladi loaves",
-            "¼ cabbage, finely shredded",
+            "4 large tortillas",
+            "¼ white cabbage, finely sliced",
             "1 carrot, grated",
             "3 tbsp mayonnaise",
-            "1 tbsp white vinegar",
-            "½ tsp sugar",
-            "Salt, pepper and pickles"
+            "1 tbsp mustard (2 for a stronger taste)",
+            "1 tbsp honey",
+            "1 tsp white vinegar",
+            "Juice of ½ lemon, salt and pepper"
           ],
           "steps": [
-            "Cook the strips following the pack instructions.",
-            "Heat a little oil in a pan and toast the buns on both sides, or warm them in the air fryer as directed on the pack.",
-            "Mix the cabbage and carrot with the mayonnaise, vinegar, sugar and salt, then chill.",
-            "Toast the bread over the heat or in a dry pan.",
-            "Pile the coleslaw under the strips, add pickles on top and close the sandwich."
+            "Air fry the strips at 200°C for 10–12 minutes, shaking halfway. They should reach 75°C in the centre.",
+            "Mix the mayonnaise, mustard, honey, vinegar, lemon, salt and pepper until smooth.",
+            "Toss the cabbage and carrot in half the sauce and leave for 5 minutes to soften slightly.",
+            "Warm each tortilla in a dry pan for 20 seconds so it rolls easily.",
+            "Fill with the slaw, strips and remaining sauce, then fold up the bottom and roll in the sides.",
+            "For a toasted finish, put the wrap in a hot pan for 30 seconds on each side."
           ],
-          "tipBadge": "Fridge",
-          "tip": "Keep the coleslaw underneath and the strips on top so the bread doesn't soak up the sauce."
+          "serveWith": "Pickles and potato crisps, or a green salad for something lighter."
         },
-        "buffalo-pane": {
-          "product": "Pane",
-          "method": "Spicy",
-          "servings": "2 people",
-          "title": "Pane with spicy buffalo sauce",
-          "description": "Hot and sweet at once: crispy pane tossed in a warm sauce just before serving.",
+        "buffalo-strips": {
+          "title": "Buffalo strips with garlic yoghurt dip",
+          "description": "Spicy strips tossed in buffalo sauce, with a cold yoghurt dip to calm the heat.",
+          "prepTime": "5 min",
+          "cookTime": "12 min",
+          "bestMethod": "Air fryer at 200°C, 10–12 minutes",
+          "alternative": "Deep fry at 175°C, 4–5 minutes",
           "ingredients": [
-            "3 CUK! pane pieces",
-            "4 tbsp hot chilli sauce",
+            "500 g CUK! spicy strips",
+            "4 tbsp hot sauce",
             "2 tbsp butter",
-            "2 tsp honey",
-            "1 garlic clove, minced",
-            "½ tsp white vinegar",
-            "Ranch or garlic yoghurt, to serve",
-            "A celery stick or sliced cucumber"
+            "1 tsp white vinegar",
+            "A pinch of cayenne and a pinch of sugar",
+            "For the dip: 1 cup yoghurt, 1 crushed garlic clove, juice of ½ lemon, salt, 1 spoonful chopped parsley or mint",
+            "Celery or cucumber sticks"
           ],
           "steps": [
-            "Cook the pane in the air fryer or on an oven rack, following the pack instructions for temperature and time.",
-            "Melt the butter with the garlic in a small pan over low heat.",
-            "Add the hot sauce, honey and vinegar and stir quickly.",
-            "Take the pan off the heat and toss the pane in the sauce right away.",
-            "Serve immediately with ranch and celery."
+            "Air fry the strips at 200°C for 10–12 minutes. They should reach 75°C in the centre.",
+            "In a large bowl, mix the hot sauce, melted butter, vinegar, cayenne and sugar.",
+            "Add the hot strips and toss quickly until every piece is coated.",
+            "Mix all the dip ingredients in another bowl.",
+            "Serve straight away with the dip and celery sticks."
           ],
-          "tipBadge": "Frozen",
-          "tip": "Toss in the sauce at the very last moment. Leave it sitting and the crunch will go."
+          "serveWith": "A baguette sandwich, or a starter plate with celery and the dip.",
+          "heat": "4 out of 5, with a slight tang from the hot sauce and vinegar. More cayenne raises the heat, and the yoghurt dip cools it."
+        },
+        "honey-soy-garlic-wings": {
+          "title": "Honey, soy and garlic wings",
+          "description": "Oven wings glazed twice until they shine, topped with sesame and spring onion.",
+          "prepTime": "5 min",
+          "cookTime": "28 min",
+          "bestMethod": "Oven at 210°C on a rack, 25–28 minutes",
+          "alternative": "Air fryer at 190°C, 18–20 minutes",
+          "ingredients": [
+            "750 g CUK! wings",
+            "3 tbsp soy sauce",
+            "2 tbsp honey",
+            "2 tbsp hot water",
+            "3 garlic cloves, chopped",
+            "1 tsp grated ginger (optional)",
+            "1 tsp white vinegar",
+            "Toasted sesame seeds and sliced spring onion"
+          ],
+          "steps": [
+            "Preheat the oven to 210°C and set a rack over a tray so air can move around the wings.",
+            "Arrange the wings on the rack and cook for 20 minutes.",
+            "Meanwhile, mix the soy sauce, honey, water, garlic, ginger and vinegar.",
+            "Take out the tray, brush the wings with the sauce and return for 5 minutes.",
+            "Brush again and return for 3 minutes until glossy. They should reach 75°C in the centre.",
+            "Simmer the remaining sauce for 1 minute until slightly reduced, then pour over the wings with the sesame and spring onion."
+          ],
+          "serveWith": "White rice and sliced cucumber, or a plate with lemon mayonnaise."
+        },
+        "baladi-chilli-cumin-wings": {
+          "title": "Baladi chilli and cumin wings",
+          "description": "An Egyptian marinade of chilli, cumin, coriander and lemon, with a cucumber yoghurt dip.",
+          "prepTime": "10 min",
+          "cookTime": "30 min",
+          "bestMethod": "Oven at 210°C, 25–30 minutes",
+          "alternative": "Air fryer at 190°C, 18–20 minutes",
+          "ingredients": [
+            "750 g CUK! spicy wings",
+            "2 tbsp baladi chilli paste",
+            "3 tbsp olive oil",
+            "3 garlic cloves, crushed",
+            "1 tsp cumin",
+            "1 tsp ground coriander",
+            "Juice of 1 lemon, a pinch of sugar and salt",
+            "For the dip: 1 cup yoghurt, grated and squeezed cucumber, 1 garlic clove, dried mint, salt"
+          ],
+          "steps": [
+            "Preheat the oven to 210°C.",
+            "Mix the chilli paste, olive oil, garlic, cumin, coriander, lemon, sugar and salt.",
+            "Toss the wings in the mix and leave for 10 minutes to take on flavour, or cook right away if you're in a hurry.",
+            "Arrange on a tray lined with baking paper and cook for 25–30 minutes, turning after 15. They should reach 75°C in the centre.",
+            "Turn on the grill for the last 5 minutes to add colour without drying them out.",
+            "Mix the dip and serve alongside."
+          ],
+          "serveWith": "Baladi bread, tahini salad and cucumber.",
+          "heat": "3 out of 5, with an Egyptian taste and no butter or vinegar. Add chilli paste for more heat, or halve it for less."
+        },
+        "oven-tray-shawarma-shish": {
+          "title": "Oven-tray shawarma shish",
+          "description": "Shish in shawarma spices with onion and peppers, all on one tray.",
+          "prepTime": "10 min",
+          "cookTime": "20 min",
+          "bestMethod": "Oven at 220°C, 15–18 minutes",
+          "alternative": "Air fryer at 200°C, 10–12 minutes",
+          "ingredients": [
+            "500 g CUK! shish",
+            "2 medium onions, sliced",
+            "Mixed peppers, sliced",
+            "2 tbsp yoghurt",
+            "Juice of ½ lemon",
+            "2 tbsp oil",
+            "1 tsp shawarma spice or seven spice",
+            "Salt and pepper",
+            "To serve: baladi bread, garlic sauce, pickles, tomato"
+          ],
+          "steps": [
+            "Preheat the oven to 220°C.",
+            "Mix the yoghurt, lemon, oil, spices, salt and pepper, then toss the shish in it.",
+            "Spread the onion and peppers on a large tray and lay the shish on top in one layer, without overlapping.",
+            "Cook for 15–18 minutes, turning halfway, until it reaches 75°C in the centre.",
+            "Turn on the grill for 2–3 minutes to add colour.",
+            "Serve in baladi bread with garlic sauce, pickles and tomato."
+          ],
+          "serveWith": "Sandwiches with garlic sauce and pickles, or vermicelli rice and salad.",
+          "tip": "You can cook it straight from frozen. An hour of thawing in the fridge makes it more tender; cut the cooking time by 3 minutes."
         }
       },
       "tips": {
         "eyebrow": "Before you start",
         "title": "3 things that keep the crunch just right",
         "items": [
-          { "title": "Frozen", "description": "Follow the pack instructions." },
+          {
+            "title": "Straight from the freezer",
+            "description": "Pane, strips and wings go into the air fryer or oven without thawing."
+          },
           {
             "title": "Leave space between pieces",
             "description": "Pieces packed together steam each other, and the air can't circulate around them."
