@@ -57,6 +57,8 @@ Existing databases need these migrations applied once, in order:
 2. `database/migrations/002_payments_provider_client_secret.sql` — adds
    `payments.provider_client_secret` so an active attempt can resume its
    existing Paymob hosted checkout instead of creating a second intention.
+3. `database/migrations/003_newsletter_subscribers.sql` — adds the
+   `newsletter_subscribers` table that stores newsletter sign-ups.
 
 Back up the database first, then apply each pending migration with your MySQL
 client (use the database credentials already configured for the app; do not
@@ -477,3 +479,40 @@ payment, and `error_message IS NULL`.
    `?hmac=...` to `/api/webhooks/paymob`. It should return
    `{"received":true,"outcome":"duplicate"}` (or an ignored outcome for an
    already-successful payment) and leave the paid order unchanged.
+
+## Kashier
+
+Set `PAYMENT_PROVIDER=kashier` to send new payments to Kashier.
+
+| Variable | Purpose |
+| --- | --- |
+| `KASHIER_MODE` | `test` or `live`. Must match the mode of the keys. |
+| `KASHIER_MERCHANT_ID` | Merchant ID (`MID-...`) from the Kashier dashboard. |
+| `KASHIER_PAYMENT_API_KEY` | Payment API key. Also verifies webhook signatures. |
+| `KASHIER_SECRET_KEY` | Secret key, used for server-to-server calls. |
+
+A payment is confirmed in one of two ways:
+
+1. The signed webhook at `/api/webhooks/kashier`, whose URL is sent with every
+   session.
+2. A lookup: while an attempt is open, the payment-status endpoint asks Kashier
+   for the session and the order, at most once every 5 seconds per order on each
+   server instance. The order is marked paid only when Kashier reports
+   `CAPTURED` and the merchant, reference, session, amount and currency all
+   match. This covers a missed webhook, and localhost, which Kashier cannot
+   reach.
+
+The lookup response does not document a transaction id, so these payments are
+stored as `kashier-order:<Kashier order id>`. The webhook for the same payment
+is then recorded as ignored, not as a second charge.
+
+Test cards: https://developers.kashier.io/docs/get-started/testing
+
+## Deploying to a host that cannot reach your local database
+
+A deployed site needs a MySQL-compatible database it can reach over the
+internet. Create one, run `database/schema.sql` on it, and set the `DB_*`
+variables, `DB_SSL=true`, `ORDER_ACCESS_TOKEN_SECRET`, `APP_BASE_URL` (the
+site's own https address) and the payment variables in the host's settings.
+`schema.sql` already includes the migrations; those are only for a database that
+was created earlier.

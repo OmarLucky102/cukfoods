@@ -50,11 +50,27 @@ function readDbPort(): number {
   return port;
 }
 
+/** Hosted databases are reached over the internet, so DB_SSL=true encrypts. */
+function readDbSsl(): PoolOptions["ssl"] {
+  const value = process.env.DB_SSL?.trim().toLowerCase() ?? "";
+
+  if (value === "" || value === "false") {
+    return undefined;
+  }
+
+  if (value !== "true") {
+    throw new Error("DB_SSL must be either true or false");
+  }
+
+  return { minVersion: "TLSv1.2", rejectUnauthorized: true };
+}
+
 function createDbPool(): Pool {
   return createPool({
     ...POOL_OPTIONS,
     host: readRequiredEnv("DB_HOST").trim(),
     port: readDbPort(),
+    ssl: readDbSsl(),
     database: readRequiredEnv("DB_NAME").trim(),
     user: readRequiredEnv("DB_USER").trim(),
     // Keep the password untouched; trimming it could change a valid secret.
